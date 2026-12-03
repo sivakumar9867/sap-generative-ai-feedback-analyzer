@@ -356,7 +356,7 @@ The visible `Order_Reference_ID` omits the leading `#`; `Actionable_Resolution_P
   "Feedback_ID": "FB-GGX33445-001",
   "Main_Category": "Delivery Problem",
   "Customer_Sentiment": "Negative",
-  "Issue_Summary": "Order #GGX33445 (Premium Coffee Maker) is marked as delivered two days ago, but the customer and neighbor did not receive it. Tracking only shows \\"delivered.\\" Customer requests investigation with the shipping company and an update.",
+  "Issue_Summary": "Order #GGX33445 (Premium Coffee Maker) is marked as delivered two days ago, but the customer and neighbor did not receive it. Tracking only shows \"delivered.\" Customer requests investigation with the shipping company and an update.",
   "Order_Reference_ID": "GGX33445",
   "Product_Reference": "Premium Coffee Maker",
   "Suggested_Department": "Logistics"
