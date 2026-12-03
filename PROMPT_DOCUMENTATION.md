@@ -15,6 +15,8 @@ This document records prompt information recoverable from the repository evidenc
 
 The assessment PDF describes requirements and expected outcomes. The screenshots provide visual evidence of selected Prompt Editor states and response examples. They do not provide an export of the complete prompt configuration, and a screenshot of JSON-shaped text does not prove automated JSON validation.
 
+The exact recovered prompt fragments are also preserved in [`ORIGINAL_SAP_PROMPTS.md`](ORIGINAL_SAP_PROMPTS.md). Use that file as the verbatim transcription record; this document remains the analytical version-history and evidence-status index.
+
 The labels used below are:
 
 - **Available** — directly legible or explicitly documented.
