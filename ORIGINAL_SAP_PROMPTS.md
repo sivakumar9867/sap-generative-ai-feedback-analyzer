@@ -31,11 +31,11 @@ Status labels:
 
 The input variable supplies customer feedback text. The handbook does not establish its Prompt Editor data type, length limit, default value, or validation rules.
 
-## Version 1.0.0 — base single-issue prompt
+## Base single-issue prompt text — version association unverified
 
 ### System role
 
-**Status:** Verbatim visible text. The screenshot shows this complete visible message-box text, but does not establish whether additional content existed outside the captured view.
+**Status:** Verbatim visible text; version association unverified. The historical export's version-discrepancy table reports that Screenshot 01 displays version `2.0.0`. Although this wording is the base single-issue role text, Screenshot 01 does not prove that it is the saved version `1.0.0` prompt. The screenshot shows this complete visible message-box text, but does not establish whether additional content existed outside the captured view.
 
 Source: `03_Screenshots/01-Gemini-2.5-Flash-Lite-Response.png`.
 
@@ -45,7 +45,7 @@ You are an enterprise customer feedback analysis assistant. Your task is to anal
 
 ### User role
 
-**Status:** Verbatim visible text. The screenshot does not prove that this was the entire authored User prompt.
+**Status:** Verbatim visible text; version association unverified for the same reason as the System role above. The screenshot does not prove that this was the entire authored User prompt.
 
 Source: `03_Screenshots/01-Gemini-2.5-Flash-Lite-Response.png`.
 
@@ -184,6 +184,24 @@ Analyze the customer email in {{?user_email_placeholder}}. Identify all distinct
 Screenshot 05 displays the Prompt Editor version header as `2.0.0`, although its content is the multi-issue schema and prioritization instruction associated with Task 4.1 and version `3.0.0` in the SAP handbook.
 
 This is a genuine evidence conflict. A working or intermediate editor state is one possible explanation, but it is not proven. Do not relabel Screenshot 05 as proof of saved version `3.0.0`. The saved version history in SAP Prompt Editor is needed to resolve this.
+
+## Screenshot version labels — cross-check
+
+The 12-page historical export records the following Prompt Editor version headers:
+
+| Screenshot | Version header reported in the export | Visible prompt content |
+|---|---:|---|
+| `01-Gemini-2.5-Flash-Lite-Response.png` | `2.0.0` | Base-style System/User text and a delivery-comparison response |
+| `04-Structured-JSON-Schema-and-Issue-Extraction.png` | `1.1.0` | Prompt-hardening lines, initial User text, and missing-item response |
+| `05-Multi-Issue-Extraction-Prompt.png` | `2.0.0` | Multi-issue schema and prioritization instruction |
+| `06-Actionable-Resolution-Points-Output.png` | `2.0.0` | Resolution-points schema and extended User prompt |
+
+This creates **two distinct version-association questions**:
+
+1. Screenshot 01 contains the base-style System/User text but is reported with a `2.0.0` header. Do not cite it as conclusive proof of saved version `1.0.0`.
+2. Screenshot 05 contains multi-issue schema and priority instructions but is also reported with a `2.0.0` header, while SAP Task 4.1 assigns that work to version `3.0.0`.
+
+Screenshot 04 is reported as version `1.1.0`, and Screenshot 06 as version `2.0.0`. The exact saved version history in SAP Prompt Editor is the authority for resolving the other associations.
 
 ## Later versions that save Assistant-role outputs
 
