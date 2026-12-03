@@ -1,163 +1,175 @@
 # Model Comparison
 
-## 1. Purpose and Scope
+## 1. Purpose and scope
 
-This document records the model-comparison evidence available in this repository for the SAP Generative AI customer-feedback analysis project.
+This document records the model-comparison evidence recovered for the SAP Generative AI Feedback Analyzer. The comparison uses the same delivery-confusion example about order `#GGX33445` and a Premium Coffee Maker.
 
-The comparison is limited to the visible Prompt Editor configuration and response screenshots. It documents observable response presentation and field visibility only. It does not provide benchmark scores, accuracy measurements, latency, cost, token usage, repeated-run consistency, or a definitive model ranking.
+The repository contains visual response evidence for three models. The recovered material is qualitative and does not provide a repeatable benchmark, scored evaluation, statistical analysis, latency, cost, or repeated-run consistency. A screenshot of JSON-shaped text does not prove automated JSON parsing or schema validation.
 
-The assessment instructions require a model comparison and selection. The repository evidence is insufficient to independently verify a winning model or reproduce a complete evaluation dataset.
+## 2. Models and visible configuration
 
-Evidence sources include:
+| Model | Exact visible identifier | Visible parameter count | Evidence file |
+|---|---|---:|---|
+| Gemini | `Gemini 2.5 Flash Lite (001)` | 3 | `03_Screenshots/01-Gemini-2.5-Flash-Lite-Response.png`; recovered Prompt Editor captures |
+| OpenAI | `GPT-4.1 nano (2025-04-14)` | 5 | `03_Screenshots/02-GPT-4.1-nano-Response.png` |
+| OpenAI | `GPT-5-Mini (2025-08-07)` | 2 | `03_Screenshots/03-GPT-5-Mini-Response.png` |
 
-- `README.md`
-- `PROMPT_DOCUMENTATION.md`
-- `OUTPUT_SCHEMA.md`
-- `SAMPLE_TEST_CASES.md`
-- `02_Project/SAP-Generative-AI-Developer-Assessment-Task-Instructions.pdf`
-- `03_Screenshots/01-Gemini-2.5-Flash-Lite-Response.png`
-- `03_Screenshots/02-GPT-4.1-nano-Response.png`
-- `03_Screenshots/03-GPT-5-Mini-Response.png`
+Only the count shown beside Parameters is recoverable. Parameter names and actual values are not visible in the collapsed configuration panels and should not be inferred.
 
-## 2. Models Evaluated
+## 3. Comparison setup and task input
 
-The three model identifiers visible in the comparison screenshots are:
-
-| Model | Exact visible identifier | Screenshot |
-|---|---|---|
-| Gemini | `Gemini 2.5 Flash Lite (001)` | `03_Screenshots/01-Gemini-2.5-Flash-Lite-Response.png` |
-| GPT-4.1 | `GPT-4.1 nano (2025-04-14)` | `03_Screenshots/02-GPT-4.1-nano-Response.png` |
-| GPT-5 | `GPT-5-Mini (2025-08-07)` | `03_Screenshots/03-GPT-5-Mini-Response.png` |
-
-The screenshots show the following visible parameter counts:
-
-| Model | Visible parameter count |
-|---|---:|
-| `Gemini 2.5 Flash Lite (001)` | `Parameters (3)` |
-| `GPT-4.1 nano (2025-04-14)` | `Parameters (5)` |
-| `GPT-5-Mini (2025-08-07)` | `Parameters (2)` |
-
-Only the counts are visible. Parameter names and values are not available in the repository evidence.
-
-## 3. SAP AI Launchpad Prompt Editor Setup
-
-The documented comparison uses:
-
-| Configuration item | Evidence-supported value |
+| Item | Recovered value |
 |---|---|
 | Platform | SAP AI Launchpad Prompt Editor |
 | Template | `feedback-analyzer-CERT1834` |
 | Scenario | `orchestration` |
-| Prompt version | `2.0.0` |
-| Comparison input | Delivery feedback concerning order `#GGX33445` and `Premium Coffee Maker` |
+| Prompt version for comparison runs | `2.0.0` |
+| Input variable | `user_email_placeholder` |
+| Main test case | Delivery confusion for order `#GGX33445` |
+| Product | Premium Coffee Maker |
 
-The three comparison screenshots visibly show the same template context, scenario, prompt version, and general delivery-feedback scenario.
+The delivery message used for comparison is:
 
-The screenshots visibly show these seven base response fields:
+```text
+Subject: Delivery confusion for order #GGX33445
 
-- `Feedback_ID`
-- `Main_Category`
-- `Customer_Sentiment`
-- `Issue_Summary`
-- `Order_Reference_ID`
-- `Product_Reference`
-- `Suggested_Department`
+My order #GGX33445 (a "Premium Coffee Maker") was marked as delivered two days ago, but I haven't received it. My neighbor also didn't get it. The tracking link just says "delivered." Can you please investigate with the shipping company and give me an update?
+```
 
-`OUTPUT_SCHEMA.md` documents `Actionable_Resolution_Points` for prompt version `2.0.0`. However, screenshots 01–03 do not visibly confirm that field. Therefore, the screenshots do not establish the complete version `2.0.0` schema.
+The supplied comparison-procedure reference instructs using the same input for all three available LLMs, then comparing accuracy, completeness, and valid JSON.
 
-The repository does not contain a complete exported Prompt Editor configuration, complete parameter settings, or a machine-readable response schema.
+## 4. Recovered response evidence
 
-## 4. Comparison Methodology
+The comparison model screenshots show JSON-shaped text for the same delivery scenario. In addition, a recovered version `2.0.0` screenshot contains a Gemini Assistant-role block with `Actionable_Resolution_Points`. A separate Gemini response-panel capture shows only the seven base fields. These are distinct captured outputs/states and must not be merged into a single response.
 
-### Assessment-defined methodology
+### 4.1 Gemini 2.5 Flash Lite (001) — Assistant-role block with resolution points
 
-The assessment requires the evaluator to:
+**Evidence:** `03_Screenshots/Recovered/Prompt_Editor_2.0.0_User_and_Assistant_Output.png`.
 
-1. Use prompt version `2.0.0`.
-2. Process the delivery feedback concerning order `#GGX33445`.
-3. Run the same task with different available LLMs.
-4. Review the generated JSON for accuracy, completeness, and format adherence.
-5. Compare the outputs.
-6. Select the best-performing model for the current setup.
-7. Save the selected output as `Optimal Model Output` in version `2.2.0`.
+The screenshot displays version `2.0.0`, a User message, and an Assistant-role block containing:
 
-Source: `02_Project/SAP-Generative-AI-Developer-Assessment-Task-Instructions.pdf`, Task 3.1, printed p. 7.
+```json
+{
+  "Feedback_ID": "f0a9b8c7-d6e5-4f3a-2b1c-0d9e8f7a6b5c",
+  "Main_Category": "Delivery Problem",
+  "Customer_Sentiment": "Negative",
+  "Issue_Summary": "Customer reports order #GGX33445, a Premium Coffee Maker, was marked as delivered two days ago but has not been received. Tracking shows delivered, and the neighbor also did not receive the package. Customer requests an investigation and an update.",
+  "Order_Reference_ID": "#GGX33445",
+  "Product_Reference": "Premium Coffee Maker",
+  "Suggested_Department": "Logistics",
+  "Actionable_Resolution_Points": [
+    "Investigate the missing package with the shipping company.",
+    "Verify the delivery details and tracking status.",
+    "Provide the customer with an update on the investigation."
+  ]
+}
+```
 
-### Repository-confirmed execution evidence
+The adjacent model configuration screenshot identifies `Gemini 2.5 Flash Lite (001)`. The response is visible in an Assistant-role block under editor version `2.0.0`; this is not evidence that it was saved into version `2.2.0`.
 
-Screenshots 01–03 show one visible response panel for each of the three models. They provide qualitative evidence that structured JSON-shaped responses were displayed for the delivery-comparison scenario.
+### 4.2 Gemini 2.5 Flash Lite (001) — separate response-panel capture
 
-The repository does not provide:
+**Evidence:** `03_Screenshots/Recovered/Prompt_Editor_2.0.0_Delivery_Assistant_Output.png` and `Gemini_Delivery_Comparison.png`.
 
-- A complete record of repeated executions.
-- Formal evaluation scores.
-- A documented accuracy or completeness review.
-- The final model-selection rationale.
-- The saved `Optimal Model Output`.
+These captures show a Gemini response panel under editor version `2.0.0` with the following visible fields: `Feedback_ID`, `Main_Category`, `Customer_Sentiment`, `Issue_Summary`, `Order_Reference_ID`, `Product_Reference`, and `Suggested_Department`. The visible response panel does not show `Actionable_Resolution_Points`. The response summary is clipped at the right edge in these captures.
 
-## 5. Available Response Evidence
+This is a distinct capture from the Assistant-role JSON in Section 4.1. Its visible `Order_Reference_ID` is `GGX33445`, without the leading `#`. The evidence set therefore contains both a Gemini Assistant block with resolution points and a separate Gemini response-pane output without the visible resolution-points array and without the leading `#` in that field.
 
-### Gemini 2.5 Flash Lite
+### 4.3 GPT-4.1 nano (2025-04-14)
 
-Source: `03_Screenshots/01-Gemini-2.5-Flash-Lite-Response.png`.
+**Evidence:** `03_Screenshots/02-GPT-4.1-nano-Response.png`.
 
-The screenshot visibly shows a structured response associated with the delivery scenario. The visible response includes the seven base fields listed in Section 3. The displayed issue summary is partially clipped horizontally in the screenshot.
+```json
+{
+  "Feedback_ID": "N/A",
+  "Main_Category": "Delivery Problem",
+  "Customer_Sentiment": "Negative",
+  "Issue_Summary": "Order #GGX33445 marked as delivered but not received; tracking status unchanged, request for investigation.",
+  "Order_Reference_ID": "GGX33445",
+  "Product_Reference": "Premium Coffee Maker",
+  "Suggested_Department": "Logistics"
+}
+```
 
-### GPT-4.1 nano
+The displayed response contains the seven base fields and does not show `Actionable_Resolution_Points`. The `Order_Reference_ID` value shown is `GGX33445`, without the `#` symbol.
 
-Source: `03_Screenshots/02-GPT-4.1-nano-Response.png`.
+### 4.4 GPT-5-Mini (2025-08-07)
 
-The screenshot visibly shows a structured response associated with the same delivery scenario. The visible response includes the seven base fields listed in Section 3 and is presented in a compact response view.
+**Evidence:** `03_Screenshots/03-GPT-5-Mini-Response.png`.
 
-### GPT-5-Mini
+```json
+{
+  "Feedback_ID": "FB-GGX33445-001",
+  "Main_Category": "Delivery Problem",
+  "Customer_Sentiment": "Negative",
+  "Issue_Summary": "Order #GGX33445 (Premium Coffee Maker) is marked as delivered two days ago, but the customer and neighbor did not receive it. Tracking only shows \"delivered.\" Customer requests investigation with the shipping company and an update.",
+  "Order_Reference_ID": "GGX33445",
+  "Product_Reference": "Premium Coffee Maker",
+  "Suggested_Department": "Logistics"
+}
+```
 
-Source: `03_Screenshots/03-GPT-5-Mini-Response.png`.
+**Transcription correction:** the screenshot shows `FB-GGX33445-001` (prefix `FB-`), not `EB-GGX33445-001`. The displayed response does not show `Actionable_Resolution_Points`, and its `Order_Reference_ID` omits `#`.
 
-The screenshot visibly shows a structured response associated with the same delivery scenario. The visible response includes the seven base fields listed in Section 3 and displays a more descriptive issue-summary presentation.
+## 5. Field-level comparison
 
-These descriptions refer to visible presentation and field text only. They are not claims about response accuracy or model quality. The screenshots show JSON-shaped text but do not prove automated JSON parsing or validation.
+| Observation | Gemini Assistant block | Gemini separate response pane | GPT-4.1 nano | GPT-5-Mini |
+|---|---|---|---|---|
+| JSON-shaped response visible | Yes | Yes | Yes | Yes |
+| Seven base fields shown | Yes | Yes | Yes | Yes |
+| `Actionable_Resolution_Points` visible | Yes; three points | Not in visible response | No | No |
+| `#` preserved in `Order_Reference_ID` | Yes | No | No | No |
+| `Issue_Summary` | Full text recovered in Assistant block | Clipped in response panel | Compact | More descriptive |
+| Parameter count visible | 3 for Gemini model | 3 | 5 | 2 |
 
-## 6. Observable Differences
+This table compares the visible captures only. It does not establish which run is newer, whether the prompt state changed between runs, or whether a displayed output was copied into the Assistant role of a later version.
 
-The following differences are limited to what can be seen in the comparison screenshots:
+## 6. Assessment criteria and qualitative observation
 
-| Observation | `Gemini 2.5 Flash Lite (001)` | `GPT-4.1 nano (2025-04-14)` | `GPT-5-Mini (2025-08-07)` |
-|---|---|---|---|
-| Structured JSON-shaped response displayed | Yes | Yes | Yes |
-| Seven base fields visibly present | Yes | Yes | Yes |
-| Response presentation | Structured response view; issue summary partly clipped | Compact structured response view | Structured response view with a more descriptive visible issue summary |
-| Visible parameter count | `Parameters (3)` | `Parameters (5)` | `Parameters (2)` |
-| Parameter names and values visible | No | No | No |
+The supplied task guidance asks for a comparison of:
 
-The table records visual observations only. It does not establish accuracy, completeness, consistency, latency, cost, or ranking.
+- Accuracy.
+- Completeness.
+- Valid JSON.
 
-The screenshots do not visibly confirm `Actionable_Resolution_Points`, even though that field is documented in `OUTPUT_SCHEMA.md` as part of the prompt version `2.0.0` extension.
+The captured outputs also allow field-level review of:
 
-## 7. Evidence Limitations
+- `Main_Category`.
+- `Customer_Sentiment`.
+- `Suggested_Department`.
+- `Actionable_Resolution_Points`.
+- Preservation of order-reference symbols.
 
-The available evidence does not establish:
+The initial repository README described Gemini 2.5 Flash Lite as appearing to be the strongest fit among the shown examples because one captured response included the expected structured routing fields. This is a **qualitative preference in an early README**, not a measured benchmark. The current evidence does not include formal scores, repeated runs under controlled conditions, or a verified selection record.
 
-- Benchmark scores or accuracy percentages.
-- Formal completeness or format-adherence scores.
-- Latency or throughput.
-- Token usage or cost.
+## 7. `2.2.0` selected-output requirement
+
+The assessment roadmap says to save the best model output in version `2.2.0`, placing the literal label `Optimal Model Output` at the top of the Assistant response.
+
+The recovered Gemini Assistant block is displayed under a `2.0.0` editor header. The available sources do not show:
+
+- A `2.2.0` editor header with the selected Assistant content.
+- The literal `Optimal Model Output` label above that content.
+- A complete screenshot proving the save operation.
+- A verified written rationale from the selected version.
+
+Therefore, Gemini's early qualitative preference can be documented, but the `2.2.0` selection/save requirement remains unverified.
+
+## 8. Evidence limitations
+
+The available material does not establish:
+
+- Accuracy percentages or benchmark scores.
+- Formal completeness or JSON-conformance scores.
+- Latency, throughput, token usage, or cost.
 - Repeated-run consistency.
-- Parameter names or parameter values.
-- A complete exported prompt configuration.
-- A complete copy of each generated response.
+- Full model parameter names and values.
+- A machine-readable copy of each response run.
 - Automated JSON parsing or validation.
-- The full input text as displayed during every model run.
-- The selected model or the rationale for selecting it.
-- The saved `Optimal Model Output` in prompt version `2.2.0`.
+- A completed `2.2.0` Assistant-role save with `Optimal Model Output`.
 
-Some screenshot content is clipped or constrained by the visible Prompt Editor area. Incomplete screenshot text is not reproduced as a complete response fixture.
+## 9. Conclusion
 
-The assessment requires selecting the best-performing model and saving its output as `Optimal Model Output` in version `2.2.0`. The repository does not contain sufficient evidence to identify which model was selected or to verify that the required saved output exists.
+Three models are visibly represented in the same delivery-comparison task. The Gemini evidence includes one Assistant-role block with three actionable resolution points and exact order-reference symbol preservation. A separate Gemini response-panel capture does not display the resolution-points array and omits `#` from `Order_Reference_ID`. The two GPT response screenshots show the seven base fields, omit the resolution-points field, and also omit `#` from `Order_Reference_ID`.
 
-## 8. Conclusion
-
-The repository provides visual evidence that `Gemini 2.5 Flash Lite (001)`, `GPT-4.1 nano (2025-04-14)`, and `GPT-5-Mini (2025-08-07)` were evaluated in the SAP AI Launchpad Prompt Editor using the `feedback-analyzer-CERT1834` template, the `orchestration` scenario, and prompt version `2.0.0`.
-
-All three comparison screenshots show JSON-shaped responses for the documented delivery scenario and visibly include the same seven base fields. The screenshots show differences in response presentation, including a partially clipped Gemini summary, a compact GPT-4.1 nano response view, and a more descriptive visible GPT-5-Mini issue summary.
-
-These observations are not sufficient to declare a winning model. The repository does not contain the measurements, repeated-run evidence, selection rationale, or verified `Optimal Model Output` required to support that conclusion.
+These observations support a qualitative comparison, not a formal performance ranking. The early README's Gemini preference should remain labelled qualitative, and the required `2.2.0` Assistant-role save remains open until confirmed in SAP.

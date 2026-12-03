@@ -1,336 +1,209 @@
-# Sample Test Cases
+# Sample Test Cases and Execution Evidence
 
-## Purpose and Evidence Scope
+## 1. Purpose and evidence labels
 
-This document catalogs the nine customer-feedback examples defined in:
+This document preserves the nine customer-feedback examples catalogued in the current repository and separately records the checkout input used for the version `2.0.0` to `2.1.0` workflow. The checkout task input is not counted as one of the nine sample messages in the existing sample catalogue.
 
-`02_Project/SAP-Generative-AI-Developer-Assessment-Task-Instructions.pdf`
+| Label | Meaning |
+|---|---|
+| **Assessment input** | Customer message supplied in the assessment. |
+| **Recovered exact input** | Full message text is also present in a user-supplied file or recovered source record. |
+| **Visible execution evidence** | A Prompt Editor response or model-comparison screenshot is available. |
+| **Assistant save unverified** | The response is visible, but the required later-version Assistant-role save is not proved. |
+| **No response recovered** | No complete generated response for this sample is present in the recovered material. |
 
-The examples are assessment sample inputs. They are not automatically treated as executed tests. Executed-test evidence is listed only where a repository screenshot visibly shows a corresponding Prompt Editor run or response.
+Assessment inputs must not be mistaken for executed tests. Do not add expected sentiment, category, priority, department, or JSON values unless an actual source shows the generated result.
 
-The following distinctions are used:
+## 2. Assessment workflow inputs and version hand-offs
 
-- **Assessment sample input** — feedback text supplied by the assessment PDF.
-- **Executed test evidence** — a screenshot visibly associated with a model run or response.
-- **Partial or uncertain evidence** — a screenshot contains related content, but does not conclusively establish a complete response for the exact sample.
-- **Assessment summary** — a concise description of the supplied feedback; it is not a generated model result.
+| Workflow input | Order/reference | Prompt version/task | Required evidence hand-off | Current evidence state |
+|---|---|---|---|---|
+| Missing item | `#GGX56789` | Run hardened `1.1.0`; save in `1.2.0` | Baseline Assistant JSON | Input recovered; response runs visible under `1.1.0`; `1.2.0` Assistant save unverified |
+| Checkout problem | `#GGX98765` | Run `2.0.0`; save in `2.1.0` | Checkout Assistant JSON | Input recovered; generated JSON/save missing |
+| Delivery comparison | `#GGX33445` | Run `2.0.0` with three models; save selected result in `2.2.0` | `Optimal Model Output` followed by selected JSON | Three model response examples recovered; `2.2.0` save/label unverified |
+| Complex multi-issue | `#GGX88990` | Run multi-issue `3.0.0`; save in `3.1.0` | Multi-issue Assistant JSON | Input recovered; actual response/save missing |
 
-No expected sentiment, category, department, priority, or JSON response is inferred.
+### 2.1 Missing item — exact workflow input
 
-## Relevant Schema Fields
-
-For single-issue examples, the relevant documented schema fields are:
-
-- `Feedback_ID`
-- `Main_Category`
-- `Customer_Sentiment`
-- `Issue_Summary`
-- `Order_Reference_ID`
-- `Product_Reference`
-- `Suggested_Department`
-- `Actionable_Resolution_Points`
-
-For multi-issue examples, the relevant documented schema fields are:
-
-- `Feedback_ID`
-- `Overall_Customer_Sentiment`
-- `Issues`
-- `Issue_ID`
-- `Main_Category`
-- `Customer_Sentiment_for_Issue`
-- `Issue_Summary`
-- `Order_Reference_ID`
-- `Product_Reference`
-- `Actionable_Resolution_Points`
-- `Priority`
-
-The field lists identify applicable schema fields only. They do not assign values to those fields.
-
-## Test Case 1: Missing Item
-
-**Status:** Assessment sample input.
-
-**Source:** Assessment PDF, Task 1.3, printed p. 5.
-
-**Subject:**
+**Source:** user-supplied `3. Generate the baseline output for.txt` and `Scenario orchestration 2.txt`; assessment Task 1.3.
 
 ```text
-My recent order #GGX56789 - missing item
+Subject: My recent order #GGX56789 - missing item
+
+Hi,
+I received my order #GGX56789 today, but the 'Wireless Headphones'
+listed on the invoice were not in the box. I am very frustrated as I
+needed them for a trip this weekend. Please send the missing item or
+issue a refund immediately. This is unacceptable.
 ```
 
-**Assessment summary:** The customer received order `#GGX56789`, but the `Wireless Headphones` listed on the invoice were missing. The customer requests the missing item or an immediate refund.
+A response for this missing-item message is visible in one or more Prompt Editor response panes while the editor header shows `1.1.0`. More than one run is visible and different `Feedback_ID` values appear across captures. The response text is clipped in the pane. No source proves which exact response, if any, was copied into Assistant role `1.2.0`.
 
-**References:**
+### 2.2 Checkout problem — exact workflow input
 
-- Order reference: `#GGX56789`
-- Product reference: `Wireless Headphones`
-
-**Explicitly distinct issues:** 1.
-
-**Relevant schema fields:**
-
-- Single-issue fields
-- `Actionable_Resolution_Points`
-
-**Actual model response availability:** Partial or uncertain. `03_Screenshots/04-Structured-JSON-Schema-and-Issue-Extraction.png` shows a Prompt Editor Response panel and JSON-shaped content, but the available evidence does not conclusively establish that it is a complete executed response for this exact assessment sample. It is not treated as proof of automated validation.
-
-## Test Case 2: Delivery Confusion
-
-**Status:** Assessment sample input and executed comparison test.
-
-**Source:** Assessment PDF, Task 3.1, printed p. 7.
-
-**Subject:**
+**Source:** user-supplied `2.1.0.txt`; assessment Task 2.2.
 
 ```text
-Delivery confusion for order #GGX33445
+Subject: Glitch on checkout page, Order #GGX98765 stuck
+
+Hi Support,
+
+I was trying to complete my purchase for Order #GGX98765 (items: "Portable Speaker" and "Travel Adapter"), but the website's checkout page crashed after I entered my payment details. Now the order is stuck, and I can't try again. I need someone to clear the pending order and allow me to repurchase, or help me complete it.
 ```
 
-**Assessment summary:** The `Premium Coffee Maker` for order `#GGX33445` was marked delivered two days ago, but the customer and neighbor did not receive it. The tracking link only says `delivered`. The customer requests an investigation with the shipping company and an update.
+The assessment requires running this input against version `2.0.0` and preserving the generated JSON in Assistant role `2.1.0`. The actual checkout response is not present in the recovered evidence.
 
-**References:**
+### 2.3 Delivery confusion — exact model-comparison input
 
-- Order reference: `#GGX33445`
-- Product reference: `Premium Coffee Maker`
-
-**Explicitly distinct issues:** 1.
-
-**Relevant schema fields:**
-
-- Single-issue fields
-- `Actionable_Resolution_Points`
-
-**Actual model response availability:** Available as visual comparison evidence in:
-
-- `03_Screenshots/01-Gemini-2.5-Flash-Lite-Response.png`
-- `03_Screenshots/02-GPT-4.1-nano-Response.png`
-- `03_Screenshots/03-GPT-5-Mini-Response.png`
-
-The screenshots show model-response panels for the delivery comparison. They do not establish formal evaluation metrics or automated JSON validation.
-
-## Test Case 3: Problems with Recent Order and Account
-
-**Status:** Assessment sample input.
-
-**Source:** Assessment PDF, Task 4.2, printed pp. 9–10.
-
-**Subject:**
+**Source:** assessment Task 3.1 and supplied model-comparison procedure screenshot.
 
 ```text
-Problems with my recent order and account!
+Subject: Delivery confusion for order #GGX33445
+
+My order #GGX33445 (a "Premium Coffee Maker") was marked as delivered two days ago, but I haven't received it. My neighbor also didn't get it. The tracking link just says "delivered." Can you please investigate with the shipping company and give me an update?
 ```
 
-**Assessment summary:** The customer describes two problems. The `Smart Coffee Maker` from order `#GGX88990` is defective and leaking, and the customer requests a replacement or full refund. The online account shows incorrect order history, the shipping address cannot be updated, and the customer requests account correction and return instructions.
+The same input is used for the three visible model identifiers:
 
-**References:**
+- `Gemini 2.5 Flash Lite (001)`.
+- `GPT-4.1 nano (2025-04-14)`.
+- `GPT-5-Mini (2025-08-07)`.
 
-- Order reference: `#GGX88990`
-- Product reference: `Smart Coffee Maker`
+The response transcriptions and field-level observations are in [Model Comparison](MODEL_COMPARISON.md). The selected output and required `Optimal Model Output` label in version `2.2.0` remain unverified.
 
-**Explicitly distinct issues:** 2:
+### 2.4 Complex multi-issue — exact workflow input
 
-1. Defective Smart Coffee Maker and replacement/refund request.
-2. Incorrect account order history and inability to update the shipping address.
-
-**Relevant schema fields:**
-
-- Multi-issue header fields
-- All eight issue-level fields
-
-**Actual model response availability:** No complete executed response for this sample is available in the repository evidence.
-
-## Test Case 4: Faulty Smart Blender
-
-**Status:** Assessment sample input.
-
-**Source:** Assessment PDF, Sample Messages, printed p. 9.
-
-**Subject:**
+**Source:** assessment Task 4.2 and recovered original prompt report.
 
 ```text
-Faulty "Smart Blender" - Order #BLEND1234
+Subject: Problems with my recent order and account!
+
+Hello,
+I'm writing because I have two serious issues. First, the "Smart Coffee Maker" (Order #GGX88990) I bought is defective; it keeps leaking. I want a replacement or a full refund. Second, my online account has been showing incorrect order history for months, and I can't update my shipping address. This is very frustrating, and I've tried calling customer service but couldn't get through. Please fix my account and send instructions for the coffee maker return.
 ```
 
-**Assessment summary:** The `Smart Blender Pro X` from order `#BLEND1234` has a weak motor and stops during blending. The customer requests an immediate replacement or a full refund.
+The message describes two distinct issues:
 
-**References:**
+1. Defective/leaking Smart Coffee Maker and a replacement or refund request.
+2. Incorrect order history and inability to update the shipping address, with a request to fix the account.
 
-- Order reference: `#BLEND1234`
-- Product reference: `Smart Blender Pro X`
+The assessment assigns the multi-issue prompt to `3.0.0` and the saved generated response to `3.1.0`. The available multi-issue screenshots show editor version `2.0.0`, not `3.0.0`; the actual multi-issue output is not recovered.
 
-**Explicitly distinct issues:** 1.
+## 3. The nine assessment sample cases
 
-**Relevant schema fields:**
+The following sequence preserves the nine-case catalogue in the existing repository's `SAMPLE_TEST_CASES.md`. Cases 1–3 overlap with the workflow inputs in Section 2.
 
-- Single-issue fields
-- `Actionable_Resolution_Points`
+### Test case 1 — Missing Item
 
-**Actual model response availability:** No actual model response is available in the repository evidence.
+**Source:** Assessment Task 1.3, printed page 5.  
+**Order:** `#GGX56789`  
+**Product:** `Wireless Headphones`  
+**Distinct issues:** 1  
+**Response evidence:** Related response-pane runs visible under `1.1.0`; `1.2.0` Assistant save unverified.
 
-## Test Case 5: Lost Premium Coffee Subscription Package
+The customer received the order, but the Wireless Headphones listed on the invoice were missing. The customer asks for the missing item or an immediate refund.
 
-**Status:** Assessment sample input.
+### Test case 2 — Delivery Confusion
 
-**Source:** Assessment PDF, Sample Messages, printed pp. 9–10.
+**Source:** Assessment Task 3.1, printed page 7.  
+**Order:** `#GGX33445`  
+**Product:** `Premium Coffee Maker`  
+**Distinct issues:** 1  
+**Response evidence:** Three model comparison screenshots and a Gemini Assistant-role block are available; `2.2.0` save unverified.
 
-**Subject:**
+The Premium Coffee Maker was marked as delivered two days earlier, but neither the customer nor the neighbor received it. The tracking link says delivered. The customer asks for an investigation with the shipping company and an update.
 
-```text
-Where is my order #PKG5678? Tracking shows delivered but I have nothing!
-```
+### Test case 3 — Problems with Recent Order and Account
 
-**Assessment summary:** The `Premium Coffee Subscription` for order `#PKG5678` was marked delivered but was not received. The customer checked with neighbors and building management and requests an investigation, package location, or a replacement.
+**Source:** Assessment Task 4.2, printed pages 9–10.  
+**Order:** `#GGX88990`  
+**Product:** `Smart Coffee Maker`  
+**Distinct issues:** 2  
+**Response evidence:** No complete generated multi-issue JSON recovered.
 
-**References:**
+The Smart Coffee Maker is defective and leaking; the customer requests a replacement or full refund. Separately, the online account shows incorrect order history and does not allow the customer to update the shipping address. The customer asks for the account to be fixed and for coffee-maker return instructions.
 
-- Order reference: `#PKG5678`
-- Product reference: `Premium Coffee Subscription`
+### Test case 4 — Faulty Smart Blender
 
-**Explicitly distinct issues:** 1.
+**Source:** Assessment PDF, Sample Messages section.  
+**Order:** `#BLEND1234`  
+**Product:** `Smart Blender Pro X`  
+**Distinct issues:** 1  
+**Response evidence:** No actual model response recovered.
 
-**Relevant schema fields:**
+The Smart Blender Pro X has a weak motor and stops during blending. The customer requests an immediate replacement or full refund.
 
-- Single-issue fields
-- `Actionable_Resolution_Points`
+### Test case 5 — Lost Premium Coffee Subscription Package
 
-**Actual model response availability:** No actual model response is available in the repository evidence.
+**Source:** Assessment PDF, Sample Messages section.  
+**Order:** `#PKG5678`  
+**Product:** `Premium Coffee Subscription`  
+**Distinct issues:** 1  
+**Response evidence:** No actual model response recovered.
 
-## Test Case 6: Website Payment Error
+The package is marked delivered but was not received. The customer checked with neighbors and building management and asks for an investigation, package location, or replacement.
 
-**Status:** Assessment sample input.
+### Test case 6 — Website Payment Error
 
-**Source:** Assessment PDF, Sample Messages, printed p. 10.
+**Source:** Assessment PDF, Sample Messages section.  
+**Order:** Not stated.  
+**Product:** `Ergonomic Office Chair` and accessories.  
+**Distinct issues:** 1  
+**Response evidence:** No actual model response recovered.
 
-**Subject:**
+The customer cannot complete a website purchase because a generic payment error appears. The customer says the card works on other websites and asks for the payment gateway to be investigated.
 
-```text
-Cannot complete purchase - Payment Error on website
-```
+### Test case 7 — Eco-Friendly Tablet Case Compatibility
 
-**Assessment summary:** The customer is attempting to purchase an `Ergonomic Office Chair` and accessories, but the website displays a generic payment error. The customer reports that the card works on other sites and asks for the payment gateway to be investigated.
+**Source:** Assessment PDF, Sample Messages section.  
+**Order:** Not stated.  
+**Product:** `Eco-Friendly Tablet Case`.  
+**Referenced device:** `TabPro 7` (2021).  
+**Distinct issues:** 1  
+**Response evidence:** No actual model response recovered.
 
-**References:**
+The customer asks whether the Eco-Friendly Tablet Case is compatible with an older TabPro 7 tablet before purchasing.
 
-- Order reference: Not stated in the assessment sample.
-- Product reference: `Ergonomic Office Chair` and accessories.
+### Test case 8 — Broken Headset and Duplicate Membership Charge
 
-**Explicitly distinct issues:** 1.
+**Source:** Assessment PDF, Sample Messages section.  
+**Order:** `#GAME9012`  
+**Products/references:** `Gaming Headset`; `SimpleBest Premium Membership`.  
+**Distinct issues:** 2  
+**Response evidence:** No actual model response recovered.
 
-**Relevant schema fields:**
+The customer reports a broken Gaming Headset microphone and a duplicate charge for SimpleBest Premium Membership. The customer requests a headset fix and a refund of the duplicate charge.
 
-- Single-issue fields
-- `Actionable_Resolution_Points`
+### Test case 9 — Incorrect Item Sent
 
-**Actual model response availability:** No actual model response is available in the repository evidence.
+**Source:** Assessment PDF, Sample Messages section.  
+**Order:** `#CLOTH3456`  
+**Ordered item:** `Blue Summer Dress, size Medium`.  
+**Received item:** `Red Winter Jacket, size Large`.  
+**Distinct issues:** 1  
+**Response evidence:** No actual model response recovered.
 
-## Test Case 7: Eco-Friendly Tablet Case Compatibility
-
-**Status:** Assessment sample input.
-
-**Source:** Assessment PDF, Sample Messages, printed p. 10.
-
-**Subject:**
-
-```text
-Question about "Eco-Friendly Tablet Case" compatibility
-```
-
-**Assessment summary:** The customer asks whether the `Eco-Friendly Tablet Case` is compatible with an older `TabPro 7` tablet from 2021 before making a purchase.
-
-**References:**
-
-- Order reference: Not stated in the assessment sample.
-- Product reference: `Eco-Friendly Tablet Case`.
-- Referenced device: `TabPro 7`.
-
-**Explicitly distinct issues:** 1.
-
-**Relevant schema fields:**
-
-- Single-issue fields
-- `Actionable_Resolution_Points`
-
-**Actual model response availability:** No actual model response is available in the repository evidence.
-
-## Test Case 8: Broken Headset and Duplicate Membership Charge
-
-**Status:** Assessment sample input.
-
-**Source:** Assessment PDF, Sample Messages, printed pp. 10–11.
-
-**Subject:**
-
-```text
-Two problems: broken headset & duplicate charge for membership!
-```
-
-**Assessment summary:** The `Gaming Headset` from order `#GAME9012` has a broken microphone. The customer also reports a duplicate charge for `SimpleBest Premium Membership` and requests a headset fix and a refund of the duplicate charge.
-
-**References:**
-
-- Order reference: `#GAME9012`
-- Product/reference: `Gaming Headset` and `SimpleBest Premium Membership`
-
-**Explicitly distinct issues:** 2:
-
-1. Broken Gaming Headset microphone.
-2. Duplicate SimpleBest Premium Membership charge.
-
-**Relevant schema fields:**
-
-- Multi-issue header fields
-- All eight issue-level fields
-
-**Actual model response availability:** No actual model response is available in the repository evidence.
-
-## Test Case 9: Incorrect Item Sent
-
-**Status:** Assessment sample input.
-
-**Source:** Assessment PDF, Sample Messages, printed p. 11.
-
-**Subject:**
-
-```text
-Incorrect item sent - Order #CLOTH3456
-```
-
-**Assessment summary:** The customer ordered a `Blue Summer Dress, size Medium` under order `#CLOTH3456`, but received a `Red Winter Jacket, size Large`. The customer requests return instructions and either the correct dress or a full refund.
-
-**References:**
-
-- Order reference: `#CLOTH3456`
-- Ordered product: `Blue Summer Dress, size Medium`
-- Received product: `Red Winter Jacket, size Large`
-
-**Explicitly distinct issues:** 1.
-
-**Relevant schema fields:**
-
-- Single-issue fields
-- `Actionable_Resolution_Points`
-
-**Actual model response availability:** No actual model response is available in the repository evidence.
-
-## Summary Matrix
-
-| # | Test case | Order reference | Product reference | Explicitly distinct issues | Assessment source | Actual response evidence |
-|---|---|---|---|---:|---|---|
-| 1 | Missing Item | `#GGX56789` | `Wireless Headphones` | 1 | Task 1.3, p. 5 | Partial or uncertain; screenshot 04 shows related Response content |
-| 2 | Delivery Confusion | `#GGX33445` | `Premium Coffee Maker` | 1 | Task 3.1, p. 7 | Available; screenshots 01–03 |
-| 3 | Problems with Recent Order and Account | `#GGX88990` | `Smart Coffee Maker` | 2 | Task 4.2, pp. 9–10 | Not available |
-| 4 | Faulty Smart Blender | `#BLEND1234` | `Smart Blender Pro X` | 1 | Sample Messages, p. 9 | Not available |
-| 5 | Lost Premium Coffee Subscription Package | `#PKG5678` | `Premium Coffee Subscription` | 1 | Sample Messages, pp. 9–10 | Not available |
-| 6 | Website Payment Error | Not stated | `Ergonomic Office Chair` and accessories | 1 | Sample Messages, p. 10 | Not available |
-| 7 | Eco-Friendly Tablet Case Compatibility | Not stated | `Eco-Friendly Tablet Case` | 1 | Sample Messages, p. 10 | Not available |
-| 8 | Broken Headset and Duplicate Membership Charge | `#GAME9012` | `Gaming Headset` and `SimpleBest Premium Membership` | 2 | Sample Messages, pp. 10–11 | Not available |
-| 9 | Incorrect Item Sent | `#CLOTH3456` | `Blue Summer Dress, size Medium`; `Red Winter Jacket, size Large` | 1 | Sample Messages, p. 11 | Not available |
-
-## Evidence and Uncertainty Notes
-
-- The nine examples are assessment sample inputs unless explicitly identified as executed comparison tests.
-- Assessment samples do not provide expected model outputs.
-- No sentiment labels, categories, department assignments, priorities, or JSON values are assigned in this document.
-- Issue counts include only explicitly distinct problems described in the input.
-- Test Case 1 is marked partial or uncertain because screenshot 04 shows a Response panel and JSON-shaped content, but the available evidence does not conclusively establish a complete executed response for that exact assessment sample.
-- The presence of a response screenshot does not prove automated JSON validation.
+The customer received a different item and requests return instructions and either the correct dress or a full refund.
+
+## 4. Summary matrix
+
+| # | Test case | Order reference | Product/reference | Distinct issues | Response evidence |
+|---|---|---|---|---:|---|
+| 1 | Missing Item | `#GGX56789` | `Wireless Headphones` | 1 | Partial response panels; `1.2.0` save unverified |
+| 2 | Delivery Confusion | `#GGX33445` | `Premium Coffee Maker` | 1 | Three model response examples; `2.2.0` save unverified |
+| 3 | Problems with Recent Order and Account | `#GGX88990` | `Smart Coffee Maker` | 2 | No complete multi-issue response; `3.1.0` save missing |
+| 4 | Faulty Smart Blender | `#BLEND1234` | `Smart Blender Pro X` | 1 | Not recovered |
+| 5 | Lost Premium Coffee Subscription Package | `#PKG5678` | `Premium Coffee Subscription` | 1 | Not recovered |
+| 6 | Website Payment Error | Not stated | `Ergonomic Office Chair` and accessories | 1 | Not recovered |
+| 7 | Eco-Friendly Tablet Case Compatibility | Not stated | `Eco-Friendly Tablet Case`; `TabPro 7` | 1 | Not recovered |
+| 8 | Broken Headset and Duplicate Membership Charge | `#GAME9012` | `Gaming Headset`; `SimpleBest Premium Membership` | 2 | Not recovered |
+| 9 | Incorrect Item Sent | `#CLOTH3456` | Dress ordered; jacket received | 1 | Not recovered |
+
+## 5. Evidence and uncertainty notes
+
+- The checkout problem `#GGX98765` is a separate workflow-specific input used for the `2.0.0` to `2.1.0` version hand-off. It is not included in the nine-case catalogue above.
+- The nine cases are the same nine cases documented in the pre-existing repository sample catalogue.
+- The complete wording for all six other sample examples is not reproduced here; their summaries are retained from the current repository documentation. Use the assessment PDF for exact full message bodies.
+- No expected sentiments, categories, departments, priorities, or JSON values are invented.
+- A visible response panel does not prove the response was saved in the required later version or passed automated validation.
+- The multi-issue screenshots show a `2.0.0` header, although the assessment maps multi-issue work to `3.0.0`.
