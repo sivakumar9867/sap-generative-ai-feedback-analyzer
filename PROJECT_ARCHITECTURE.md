@@ -124,6 +124,8 @@ The prompt version evolution is documented as follows:
 
 The repository does not contain an exported Prompt Editor template or complete saved Assistant-role content.
 
+**Version-label evidence caveat:** Screenshot 05 displays the Prompt Editor version header as `2.0.0` while its message content describes the multi-issue schema and prioritization instructions assigned to Task 4.1 / version `3.0.0` by the SAP handbook. The reason for this discrepancy is unverified. The saved SAP version history is authoritative; the screenshot should not be relabelled as proof of version `3.0.0`. See [`ORIGINAL_SAP_PROMPTS.md`](ORIGINAL_SAP_PROMPTS.md) for the exact visible text and provenance.
+
 Evidence sources:
 
 - `PROMPT_DOCUMENTATION.md`
