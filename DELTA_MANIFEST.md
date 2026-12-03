@@ -21,14 +21,14 @@ This archive contains only files to add or replace in the existing repository. I
 ## Add new files
 - ADD `UPDATE_NOTES.md`
 - ADD `GITHUB_REVIEW_AND_PUSH_CHECKLIST.md`
-- ADD `03_Screenshots/Recovered/Gemini_Delivery_Comparison.png`
-- ADD `03_Screenshots/Recovered/Prompt_Editor_1.1.0_Additional_Capture.png`
-- ADD `03_Screenshots/Recovered/Prompt_Editor_1.1.0_Hardening.png`
-- ADD `03_Screenshots/Recovered/Prompt_Editor_1.1.0_Output.png`
-- ADD `03_Screenshots/Recovered/Prompt_Editor_2.0.0_Delivery_Assistant_Output.png`
-- ADD `03_Screenshots/Recovered/Prompt_Editor_2.0.0_User_and_Assistant_Output.png`
-- ADD `03_Screenshots/Recovered/Prompt_Editor_Multi_Issue_Prompt.png`
-- ADD `03_Screenshots/Recovered/Prompt_Editor_Multi_Issue_Prompt_Second_Capture.png`
+- ADD `03_Screenshots/Recovered/07-Gemini-Delivery-Comparison.png`
+- ADD `03_Screenshots/Recovered/08-Prompt-Editor-1.1.0-Additional-Capture.png`
+- ADD `03_Screenshots/Recovered/09-Prompt-Editor-1.1.0-Hardening.png`
+- ADD `03_Screenshots/Recovered/10-Prompt-Editor-1.1.0-Output.png`
+- ADD `03_Screenshots/Recovered/11-Prompt-Editor-2.0.0-Delivery-Assistant-Output.png`
+- ADD `03_Screenshots/Recovered/12-Prompt-Editor-2.0.0-User-and-Assistant-Output.png`
+- ADD `03_Screenshots/Recovered/13-Prompt-Editor-Multi-Issue-Prompt.png`
+- ADD `03_Screenshots/Recovered/14-Prompt-Editor-Multi-Issue-Prompt-Second-Capture.png`
 - ADD `03_Screenshots/Reference_Guides/Assessment_Roadmap_Reference.webp`
 - ADD `03_Screenshots/Reference_Guides/Task_3.1_Model_Comparison_Procedure_Reference.webp`
 - ADD `03_Screenshots/Reference_Guides/Template_Save_Procedure_Reference.webp`
