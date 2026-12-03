@@ -18,6 +18,7 @@ Evidence sources include:
 - `03_Screenshots/01-Gemini-2.5-Flash-Lite-Response.png`
 - `03_Screenshots/02-GPT-4.1-nano-Response.png`
 - `03_Screenshots/03-GPT-5-Mini-Response.png`
+- Additional screenshots in `SAP_GenAI_Recent_Conversation_Archive(1).zip`, `source/`
 
 ## 2. Models Evaluated
 
@@ -153,7 +154,7 @@ Source: `03_Screenshots/03-GPT-5-Mini-Response.png`.
   "Feedback_ID": "FB-GGX33445-001",
   "Main_Category": "Delivery Problem",
   "Customer_Sentiment": "Negative",
-  "Issue_Summary": "Order #GGX33445 (Premium Coffee Maker) is marked as delivered two days ago, but the customer and neighbor did not receive it. Tracking only shows \\"delivered.\" Customer requests investigation with the shipping company and an update.",
+  "Issue_Summary": "Order #GGX33445 (Premium Coffee Maker) is marked as delivered two days ago, but the customer and neighbor did not receive it. Tracking only shows \"delivered.\" Customer requests investigation with the shipping company and an update.",
   "Order_Reference_ID": "GGX33445",
   "Product_Reference": "Premium Coffee Maker",
   "Suggested_Department": "Logistics"
