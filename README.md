@@ -192,7 +192,8 @@ The assessment instructions are preserved at [02_Project/SAP-Generative-AI-Devel
 
 - `01_Certificate/` — SAP Generative AI Developer certificate.
 - `02_Project/` — assessment task instructions.
-- `03_Screenshots/` — six canonical screenshots and eight additional Prompt Editor captures.
+- `03_Screenshots/` — 14 sequentially numbered screenshots, stored directly in the folder.
+- The six project Markdown files at the repository root document the project, workflow, evidence, and assessment.
 
 ## Potential Future Improvements
 
