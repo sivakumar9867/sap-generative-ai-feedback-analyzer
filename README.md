@@ -28,6 +28,19 @@ The project uses the `feedback-analyzer-CERT1834` prompt template in the `orches
 
 This repository contains project documentation and visual evidence from the prompt-engineering work. It is **not an executable application** and does not include an API service, command-line tool, exported prompt implementation, or deployment configuration.
 
+## Documentation map
+
+The detailed project records are maintained separately:
+
+| Document | Purpose |
+|---|---|
+| [Original SAP Prompts](ORIGINAL_SAP_PROMPTS.md) | Recovered prompt text, evidence boundaries, and unresolved version discrepancy |
+| [Prompt Documentation](PROMPT_DOCUMENTATION.md) | Prompt version history and recovered prompt fragments |
+| [Output Schema](OUTPUT_SCHEMA.md) | Single-issue and multi-issue output fields and constraints |
+| [Project Architecture](PROJECT_ARCHITECTURE.md) | Evidence-supported Prompt Editor workflow and architecture boundaries |
+| [Model Comparison](MODEL_COMPARISON.md) | Model response screenshots and comparison limitations |
+| [Sample Test Cases](SAMPLE_TEST_CASES.md) | SAP feedback examples and test evidence |
+
 ## Architecture and Workflow
 
 The documented architecture is a prompt-based workflow hosted in SAP AI Launchpad:
@@ -141,6 +154,12 @@ SAP-Generative-AI-Feedback-Analyzer/
 │   ├── Structured JSON and issue extraction screenshot
 │   ├── Multi-issue extraction prompt screenshot
 │   └── Actionable resolution points screenshot
+├── ORIGINAL_SAP_PROMPTS.md
+├── PROMPT_DOCUMENTATION.md
+├── OUTPUT_SCHEMA.md
+├── PROJECT_ARCHITECTURE.md
+├── MODEL_COMPARISON.md
+├── SAMPLE_TEST_CASES.md
 └── README.md
 ```
 
