@@ -15,6 +15,8 @@ This document records prompt information recoverable from the repository evidenc
 
 The assessment PDF describes requirements and expected outcomes. The screenshots provide visual evidence of selected Prompt Editor states and response examples. They do not provide an export of the complete prompt configuration, and a screenshot of JSON-shaped text does not prove automated JSON validation.
 
+The exact recovered prompt text and output evidence are preserved in [`ORIGINAL_SAP_PROMPTS.md`](ORIGINAL_SAP_PROMPTS.md). That file is the verbatim transcription record; this document remains the analytical version-history and evidence-status index. The latest recovery also includes the uploaded archive screenshots and the full visible version 2.0.0 User message.
+
 The labels used below are:
 
 - **Available** — directly legible or explicitly documented.
@@ -104,7 +106,7 @@ Sources:
 - `03_Screenshots/05-Multi-Issue-Extraction-Prompt.png`
 - `03_Screenshots/06-Actionable-Resolution-Points-Output.png`
 
-The screenshot confirms the extended schema, but not the complete authored prompt.
+The screenshots confirm the complete visible version 2.0.0 User message and the extended System schema/instruction text. The base System role statement is visible in a separate version 2.0.0 screenshot. These are separate editor captures, not a machine-exported continuous prompt file.
 
 ### Version 2.1.0
 
@@ -200,9 +202,9 @@ The complete System message is not visible and is not reconstructed here.
 
 ### Initial extraction instruction
 
-**Status:** Partial — screenshot evidence.
+**Status:** Visible in base-style editor captures; the complete version 1.0.0 User message remains unverified.
 
-**Source:** `03_Screenshots/01-Gemini-2.5-Flash-Lite-Response.png`
+**Source:** `03_Screenshots/01-Gemini-2.5-Flash-Lite-Response.png` and version 2.0.0 screenshots in the recovery archive.
 
 Visible text:
 
@@ -210,7 +212,24 @@ Visible text:
 Analyze the customer email provided below. Extract the main issue, sentiment, concise summary, order reference, product reference, and the most appropriate department.
 ```
 
-The screenshot does not show the complete User message or the inserted customer email.
+### Version 2.0.0 extended extraction instruction
+
+**Status:** Complete visible User message.
+
+**Source:** `Prompt_Editor_2.0.0_User_and_Assistant_Output.png`, with version 2.0.0 shown in the editor header.
+
+```text
+Analyze the customer email provided below. Extract the main issue, sentiment, concise summary, order reference, product reference, and the most appropriate department.
+
+Use only details supported by the email. Use "N/A" for missing order or product references.
+
+Customer email:
+---
+{{?user_email_placeholder}}
+---
+
+Return only the JSON object required by the System role, with no Markdown or additional text.
+```
 
 ### Multi-issue instruction
 

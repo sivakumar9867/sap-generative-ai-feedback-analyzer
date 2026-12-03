@@ -95,6 +95,8 @@ The available evidence does not define additional array constraints or prove aut
 
 ## Multi-Issue Header Structure
 
+**Version-label evidence caveat:** The visible multi-issue prompt screenshot (Screenshot 05) displays version `2.0.0` in the Prompt Editor header even though the schema content corresponds to SAP Task 4.1 and the version `3.0.0` multi-issue requirement. The SAP handbook defines the two header fields, but the exact saved version association remains unverified. Do not claim Screenshot 05 proves the saved version `3.0.0` until the SAP Prompt Editor version history is checked. The verbatim visible fragment is preserved in [`ORIGINAL_SAP_PROMPTS.md`](ORIGINAL_SAP_PROMPTS.md).
+
 **Status:** Partial.
 
 The assessment describes a two-level JSON structure:
