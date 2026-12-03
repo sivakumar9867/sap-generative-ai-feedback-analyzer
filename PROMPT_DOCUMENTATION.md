@@ -2,7 +2,7 @@
 
 ## Purpose and Evidence Scope
 
-This document records prompt information recoverable from the repository evidence:
+This document summarizes prompt information documented in the project files and available screenshots. Any gaps or unverified saved configurations are identified where relevant.
 
 - `README.md`
 - `02_Project/SAP-Generative-AI-Developer-Assessment-Task-Instructions.pdf`
@@ -26,7 +26,7 @@ The labels used below are:
 
 ## Prompt Template Identity
 
-| Item | Evidence | Recoverable information |
+| Item | Evidence | Documented information |
 |---|---|---|
 | Template name | `README.md`; `03_Screenshots/01-Gemini-2.5-Flash-Lite-Response.png` | `feedback-analyzer-CERT1834` |
 | Scenario | `README.md`; Prompt Editor screenshots | `orchestration` |
@@ -149,7 +149,7 @@ Source: `02_Project/SAP-Generative-AI-Developer-Assessment-Task-Instructions.pdf
 
 The saved Assistant-role content is not present in the repository.
 
-## Recoverable System Prompt Fragments
+## System Prompt Fragments Visible in Evidence
 
 The following text is copied only where it is legible in the screenshots. These are fragments, not complete System prompts.
 
@@ -196,7 +196,7 @@ The screenshot visibly contains the multi-issue schema and the instruction to id
 
 The complete System message is not visible and is not reconstructed here.
 
-## Recoverable User Prompt Fragments
+## User Prompt Fragments Visible in Evidence
 
 ### Initial extraction instruction
 
@@ -424,26 +424,26 @@ Parameter names and values are not visible. Temperature, token limits, sampling 
 
 The assessment permits selecting an available model and comparing results. It does not document the final parameter configuration or a formal scoring method.
 
-## Explicitly Missing Prompt Sections
+## Prompt Details Not Available in Project Materials
 
-The following artifacts are not present in the repository:
+The following project details are not fully documented in the available repository materials:
 
-- Complete System prompt for every version.
-- Complete User prompt for every version.
-- Complete prompt-hardening section.
+- Complete System prompts for every version.
+- Complete User prompts for every version.
+- Complete prompt-hardening instructions.
 - Full Prompt Editor variable configuration.
 - Machine-readable JSON Schema.
 - Complete Assistant-role outputs.
 - Complete multi-issue JSON response example.
 - Exact model parameter values.
-- Selected-model rationale.
+- Documented rationale for final model selection.
 - Exportable Prompt Editor configuration.
-- Text hidden by scrollable or clipped screenshot regions.
+- Text contained in clipped or scrollable screenshot regions.
 
 ## Evidence and Uncertainty Notes
 
-- Assessment instructions are documented as requirements and are not automatically treated as proof of the final implementation.
-- Screenshot text is preserved only where legible.
-- Clipped or scrollable content is marked as incomplete or uncertain.
-- JSON-shaped screenshot output is evidence of displayed text only; it is not proof of automated JSON validation.
-- Saved Assistant-role content is described by the assessment but is not available in the repository.
+- Assessment instructions are treated as project requirements, not automatic proof of final implementation.
+- Screenshot text is documented only where it is legible.
+- Clipped or scrollable content is identified as incomplete or uncertain.
+- JSON-formatted output visible in screenshots demonstrates displayed content only; it does not establish that automated JSON validation was performed.
+- The assessment describes saved Assistant-role content, but complete corresponding outputs are not available in the repository.

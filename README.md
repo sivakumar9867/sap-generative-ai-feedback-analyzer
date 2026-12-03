@@ -1,173 +1,189 @@
 # SAP Generative AI Feedback Analyzer
 
-<h3 align="center">
-  Customer Feedback Intelligence using SAP Generative AI
-</h3>
+**Customer-feedback analysis with SAP AI Launchpad Prompt Editor**
 
-<p align="center">
-  Prompt Engineering · LLM Evaluation · Structured JSON · Issue Prioritization
-</p>
+I developed this prompt-engineering project to explore how generative AI can turn unstructured customer feedback into structured information for review. I designed and refined the documented prompt workflow, defined its output requirements, tested documented scenarios with available response evidence, compared model responses, and recorded the evidence and its limitations.
 
-<p align="center">
-  <a href="https://www.credly.com/badges/8a5f8129-4b14-4918-8d71-1a2550539478/public_url">
-    Verify SAP Certification on Credly
-  </a>
-  &nbsp;·&nbsp;
-  <a href="01_Certificate/SAP-Generative-AI-Developer-Certificate.pdf">
-    View Certificate PDF
-  </a>
-</p>
+> **Project scope:** This repository is a documentation and evidence package. It is not an executable application or deployed service; it contains no application source code, API, backend, or deployment configuration.
 
----
+## Project Objective
 
-## Overview
+The objective was to configure a prompt-based customer-feedback analysis workflow using the `feedback-analyzer-CERT1834` template in the `orchestration` scenario of SAP AI Launchpad Prompt Editor. The prompt accepts feedback through `user_email_placeholder` and asks a selected generative AI model to return structured, reviewable information.
 
-The **SAP Generative AI Feedback Analyzer** is a prompt-engineering project developed with the SAP AI Launchpad Prompt Editor. It explores how generative AI can transform unstructured customer feedback into structured information that supports customer-service analysis and routing.
+## Problem Statement
 
-The project uses the `feedback-analyzer-CERT1834` prompt template in the `orchestration` scenario to analyze customer feedback emails and produce structured JSON outputs. The documented workflow covers sentiment analysis, issue extraction, prioritization, routing recommendations, and actionable resolution points.
+Customer messages can describe several concerns in free-form language, with important references and requests embedded in the text. This project explores prompt instructions for identifying those details consistently, including when a message contains multiple distinct issues. The assessment materials define the task and sample messages; this repository does not represent a production customer-service system or claim that all assessment samples were executed.
 
-This repository contains project documentation and visual evidence from the prompt-engineering work. It is **not an executable application** and does not include an API service, command-line tool, exported prompt implementation, or deployment configuration.
+## My Project Work
 
-## Architecture and Workflow
+- I designed and refined the customer-feedback analysis workflow in SAP AI Launchpad Prompt Editor.
+- I configured and documented prompt versions against the assessment requirements, while distinguishing visible configuration evidence from versions that are not independently verified.
+- I defined structured JSON output requirements for single-issue and multi-issue analysis.
+- I tested the documented delivery-confusion scenario and reviewed the available response screenshots.
+- I evaluated the visible responses from three generative AI models without assigning an unsupported winner or performance score.
+- I documented the prompt progression, assessment inputs, output structure, architecture, model comparison, and evidence gaps.
 
-The documented architecture is a prompt-based workflow hosted in SAP AI Launchpad:
+## Platform and Technology
 
-1. A customer feedback email is provided as input to the prompt workflow.
-2. The SAP AI Launchpad Prompt Editor applies the `feedback-analyzer-CERT1834` prompt in the `orchestration` scenario.
-3. A selected generative AI model interprets the feedback.
-4. The workflow identifies sentiment, categories, references, and individual issues.
-5. Issues are prioritized and associated with routing and resolution recommendations.
-6. The result is presented as structured JSON for customer-service workflows.
+| Area | Documented technology or configuration |
+|---|---|
+| Prompt environment | SAP AI Launchpad Prompt Editor |
+| Template | `feedback-analyzer-CERT1834` |
+| Scenario | `orchestration` |
+| Input variable | `user_email_placeholder` |
+| AI approach | Prompt engineering with selected generative AI models |
+| Displayed response format | JSON-shaped text in the Prompt Editor response panel |
 
-The repository documents and illustrates this workflow through the README and screenshots; it does not implement these processing steps in source code.
+The repository does not include an exported template, machine-readable JSON Schema, independent parser or validator, or executable integration.
 
-## Key Features
+## Logical Workflow
 
-- **Sentiment Analysis:** Identifies the customer's sentiment from feedback.
-- **Issue Categorization:** Classifies customer complaints into relevant categories.
-- **Reference Extraction:** Extracts order and product references when available.
-- **Multi-Issue Extraction:** Identifies multiple issues within a single customer message.
-- **Issue Prioritization:** Organizes extracted issues for effective routing.
-- **Department Routing:** Suggests the department or operational area best suited to handle an issue.
-- **Resolution Recommendations:** Provides actionable resolution points based on the identified issues.
-- **Structured JSON Output:** Generates consistent, structured responses.
-
-These capabilities are demonstrated through the included prompt and model-response screenshots. They are not exposed as executable repository features.
-
-## Project Workflow
+This is a logical Prompt Editor workflow—not a deployed application architecture. The analysis capabilities are requested through prompt instructions and represented in model-generated response fields; they are not separate downstream services.
 
 ```mermaid
 flowchart TD
-    A[Customer Feedback Email] --> B[SAP AI Launchpad Prompt Editor]
-    B --> C[Generative AI Processing]
-    C --> D[Sentiment Analysis]
-    C --> E[Issue Categorization]
-    C --> F[Reference Extraction]
-    D --> G[Structured JSON Output]
-    E --> G
-    F --> G
-    G --> H[Prioritized Issues and Resolution Points]
+    A[Customer feedback input] --> B[SAP AI Launchpad Prompt Editor]
+    B --> C[System and User message blocks]
+    C --> D[Selected generative AI model]
+    D --> E[Model-generated structured response: issues, classification, sentiment, references, priority where applicable, department recommendation, resolution points]
+    E --> F[JSON-shaped response displayed in the Prompt Editor response panel for review]
+    G[Model-generated capabilities, not independent software services]
+    style G stroke-dasharray: 5 5
+    E -. Logical note .-> G
 ```
 
-## Technology Stack
+No automatic department routing, recommendation execution, or customer follow-up is demonstrated.
 
-| Component | Technology |
+## Prompt Development
+
+The assessment describes the following version progression. This records the documented requirements and evolution; it does not assert that every version's saved configuration or Assistant-role output is present in the repository.
+
+| Version | Documented focus |
 |---|---|
-| AI Platform | SAP AI Launchpad |
-| Development Environment | Prompt Editor |
-| AI Technique | Prompt Engineering |
-| Output Format | Structured JSON |
-| Models Evaluated | Gemini 2.5 Flash Lite, GPT-4.1 nano, GPT-5-Mini |
+| `1.0.0` | Base prompt and single-issue output |
+| `1.1.0` | Prompt-hardening instructions |
+| `1.2.0` | Save the baseline response in the Assistant role |
+| `2.0.0` | Add actionable resolution points |
+| `2.1.0` | Save the extended response in the Assistant role |
+| `2.2.0` | Save the selected model response as `Optimal Model Output` |
+| `3.0.0` | Add multi-issue extraction and issue priority |
+| `3.1.0` | Capture a complex multi-issue response |
 
-## Generative AI Model Comparison
+See [Prompt Documentation](PROMPT_DOCUMENTATION.md) for the evidence and limitations for each version.
 
-Three models were evaluated using a customer feedback example involving a delivery problem:
+## Structured Output Capabilities
 
-| Model | Observed Response |
+The prompt requirements describe model-generated capabilities represented in the displayed response:
+
+- Sentiment analysis and issue categorization.
+- Order and product reference extraction.
+- Extraction of multiple distinct issues from one message.
+- Issue prioritization where applicable.
+- A suggested department for handling an issue.
+- One to three actionable resolution points.
+- Structured JSON-shaped output for review.
+
+The initial single-issue structure has seven fields. The later multi-issue structure uses header fields and an `Issues` array with issue-level fields. Field definitions, evidence, and constraints are documented in [Output Schema](OUTPUT_SCHEMA.md). The screenshots show response text; they do not prove automated JSON parsing or validation.
+
+## Model Comparison
+
+The available model-response screenshots show the same delivery-feedback comparison scenario for prompt version `2.0.0`.
+
+| Exact model identifier | Number of visible parameter entries | Screenshot observation |
+|---|---:|---|
+| `Gemini 2.5 Flash Lite (001)` | 3 | Structured response shown; part of the issue summary is clipped |
+| `GPT-4.1 nano (2025-04-14)` | 5 | Compact structured response view |
+| `GPT-5-Mini (2025-08-07)` | 2 | Structured response with a more descriptive visible issue summary |
+
+Only the parameter counts are visible; parameter names and values are not. These are visual observations, not accuracy, latency, cost, or benchmark results. The screenshots do not visibly confirm `Actionable_Resolution_Points`, and the repository does not verify the selected model or saved `Optimal Model Output`. See [Model Comparison](MODEL_COMPARISON.md).
+
+## Assessment Test-Case Coverage
+
+The repository documents all nine assessment sample inputs. The delivery-confusion scenario has a three-model comparison, while the missing-item sample has partial response evidence. The remaining assessment inputs must not be interpreted as executed tests.
+
+| # | Assessment scenario | Distinct issues | Response evidence in this repository |
+|---:|---|---:|---|
+| 1 | Missing item | 1 | Partial response evidence at version `1.1.0`; saved version `1.2.0` configuration is not verified |
+| 2 | Delivery confusion | 1 | Three model responses shown for the version `2.0.0` comparison; saved version `2.2.0` configuration is not verified |
+| 3 | Recent order and account problems | 2 | Complete multi-issue output is not included; saved version `3.1.0` output is not verified |
+| 4 | Faulty Smart Blender | 1 | Test input documented; response evidence not included |
+| 5 | Lost coffee subscription package | 1 | Test input documented; response evidence not included |
+| 6 | Website payment error | 1 | Test input documented; response evidence not included |
+| 7 | Tablet case compatibility | 1 | Test input documented; response evidence not included |
+| 8 | Broken headset and duplicate membership charge | 2 | Test input documented; response evidence not included |
+| 9 | Incorrect item sent | 1 | Test input documented; response evidence not included |
+
+See [Sample Test Cases](SAMPLE_TEST_CASES.md) for the preserved assessment inputs, references, and evidence notes. Test inputs are not presented as expected outputs or as completed executions.
+
+## Screenshots and Evidence
+
+The six canonical screenshots are in `03_Screenshots/`. Screenshots 01–03 show the delivery comparison; screenshots 04–06 show partial prompt, schema, or response evidence.
+
+| Evidence | File |
 |---|---|
-| Gemini 2.5 Flash Lite (001) | Included the expected structured routing fields in the shown example |
-| GPT-4.1 nano (2025-04-14) | Returned a compact structured response |
-| GPT-5-Mini (2025-08-07) | Produced a structured response with a more descriptive issue summary |
+| Gemini response | [01-Gemini-2.5-Flash-Lite-Response.png](03_Screenshots/01-Gemini-2.5-Flash-Lite-Response.png) |
+| GPT-4.1 nano response | [02-GPT-4.1-nano-Response.png](03_Screenshots/02-GPT-4.1-nano-Response.png) |
+| GPT-5-Mini response | [03-GPT-5-Mini-Response.png](03_Screenshots/03-GPT-5-Mini-Response.png) |
+| Structured schema and issue extraction | [04-Structured-JSON-Schema-and-Issue-Extraction.png](03_Screenshots/04-Structured-JSON-Schema-and-Issue-Extraction.png) |
+| Multi-issue extraction prompt | [05-Multi-Issue-Extraction-Prompt.png](03_Screenshots/05-Multi-Issue-Extraction-Prompt.png) |
+| Actionable resolution points | [06-Actionable-Resolution-Points-Output.png](03_Screenshots/06-Actionable-Resolution-Points-Output.png) |
 
-*Note: These are qualitative observations from the available test screenshots, not formal performance benchmarks.*
+No additional Prompt Editor screenshots are present in the current workspace, so screenshot numbering ends at 06.
 
-## Project Screenshots
+## Documentation
 
-### Model Responses
-
-| Model | Screenshot |
+| Document | Purpose |
 |---|---|
-| Gemini 2.5 Flash Lite | [View Screenshot](03_Screenshots/01-Gemini-2.5-Flash-Lite-Response.png) |
-| GPT-4.1 nano | [View Screenshot](03_Screenshots/02-GPT-4.1-nano-Response.png) |
-| GPT-5-Mini | [View Screenshot](03_Screenshots/03-GPT-5-Mini-Response.png) |
-
-### Prompt Engineering and Output
-
-| Component | Screenshot |
-|---|---|
-| Structured JSON Schema and Issue Extraction | [View Screenshot](03_Screenshots/04-Structured-JSON-Schema-and-Issue-Extraction.png) |
-| Multi-Issue Extraction Prompt | [View Screenshot](03_Screenshots/05-Multi-Issue-Extraction-Prompt.png) |
-| Actionable Resolution Points Output | [View Screenshot](03_Screenshots/06-Actionable-Resolution-Points-Output.png) |
-
-## Skills and Learning Outcomes
-
-Through this project, I explored:
-
-- Designing effective prompts for structured generative AI outputs.
-- Extracting information from unstructured customer feedback.
-- Applying sentiment analysis and issue categorization using LLMs.
-- Handling multiple issues within a single customer message.
-- Comparing different LLM responses for a defined task.
-- Refining prompts to improve the consistency of JSON outputs.
-- Exploring practical applications of generative AI in customer-service workflows.
+| [Prompt Documentation](PROMPT_DOCUMENTATION.md) | Prompt identity, version history, visible prompt fragments, and evidence gaps |
+| [Output Schema](OUTPUT_SCHEMA.md) | Single-issue and multi-issue fields, documented values, and schema limitations |
+| [Project Architecture](PROJECT_ARCHITECTURE.md) | Logical Prompt Editor workflow and implementation boundaries |
+| [Model Comparison](MODEL_COMPARISON.md) | Screenshot-based comparison and evaluation limitations |
+| [Sample Test Cases](SAMPLE_TEST_CASES.md) | Nine assessment inputs and their response-evidence status |
 
 ## Certification
 
 **SAP Certified – SAP Generative AI Developer**
 
-- [View Certificate (PDF)](01_Certificate/SAP-Generative-AI-Developer-Certificate.pdf)
-- [Verify Certification on Credly](https://www.credly.com/badges/8a5f8129-4b14-4918-8d71-1a2550539478/public_url)
+- [View certificate (PDF)](01_Certificate/SAP-Generative-AI-Developer-Certificate.pdf)
+- [Verify certification on Credly](https://www.credly.com/badges/8a5f8129-4b14-4918-8d71-1a2550539478/public_url)
+
+The assessment instructions are preserved at [02_Project/SAP-Generative-AI-Developer-Assessment-Task-Instructions.pdf](02_Project/SAP-Generative-AI-Developer-Assessment-Task-Instructions.pdf).
 
 ## Repository Structure
 
 ```text
-SAP-Generative-AI-Feedback-Analyzer/
+.
 ├── 01_Certificate/
 │   └── SAP-Generative-AI-Developer-Certificate.pdf
 ├── 02_Project/
 │   └── SAP-Generative-AI-Developer-Assessment-Task-Instructions.pdf
 ├── 03_Screenshots/
-│   ├── Model response screenshots
-│   ├── Structured JSON and issue extraction screenshot
-│   ├── Multi-issue extraction prompt screenshot
-│   └── Actionable resolution points screenshot
-└── README.md
+│   ├── 01-Gemini-2.5-Flash-Lite-Response.png
+│   ├── 02-GPT-4.1-nano-Response.png
+│   ├── 03-GPT-5-Mini-Response.png
+│   ├── 04-Structured-JSON-Schema-and-Issue-Extraction.png
+│   ├── 05-Multi-Issue-Extraction-Prompt.png
+│   └── 06-Actionable-Resolution-Points-Output.png
+├── MODEL_COMPARISON.md
+├── OUTPUT_SCHEMA.md
+├── PROJECT_ARCHITECTURE.md
+├── PROMPT_DOCUMENTATION.md
+├── README.md
+└── SAMPLE_TEST_CASES.md
 ```
 
-- **`01_Certificate/`** — Contains the SAP Generative AI Developer certification PDF.
-- **`02_Project/`** — Contains the assessment task instructions associated with the project.
-- **`03_Screenshots/`** — Contains visual evidence of model responses, prompt design, structured output, multi-issue extraction, and resolution recommendations.
-- **`README.md`** — Provides the project overview, documented workflow, capabilities, model comparison, and repository guidance.
+- `01_Certificate/` — SAP Generative AI Developer certificate.
+- `02_Project/` — assessment task instructions.
+- `03_Screenshots/` — six canonical Prompt Editor screenshots.
+- The six Markdown files at the repository root document the project, workflow, evidence, and assessment.
 
-## Demonstrated Capabilities and Future Improvements
+## Potential Future Improvements
 
-### Demonstrated in this repository
+These are proposals, not implemented capabilities:
 
-- Prompt-based customer feedback analysis in SAP AI Launchpad.
-- Sentiment analysis and issue categorization.
-- Order and product reference extraction.
-- Extraction and prioritization of multiple issues.
-- Department routing and resolution recommendations.
-- Structured JSON response generation.
-- Qualitative comparison of Gemini 2.5 Flash Lite, GPT-4.1 nano, and GPT-5-Mini.
-
-### Proposed future improvements
-
-The following items are potential next steps and are not implemented in this repository:
-
-- Export the prompt and JSON schema in machine-readable form.
-- Add a reproducible application or API integration.
-- Add automated validation and tests for structured model output.
-- Define evaluation datasets and formal comparison criteria.
-- Add safeguards for malformed output, prompt injection, and sensitive customer data.
-- Add deployment, monitoring, and secret-management configuration.
+- Export the prompt and schema in machine-readable form.
+- Build a separate reproducible application or API integration.
+- Add automated output validation and tests.
+- Define a repeatable evaluation dataset and comparison criteria.
+- Document safeguards for malformed output, prompt injection, and sensitive customer data.
+- Add deployment, monitoring, and secret-management design if the project is later productized.

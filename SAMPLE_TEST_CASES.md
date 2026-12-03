@@ -72,7 +72,7 @@ My recent order #GGX56789 - missing item
 - Single-issue fields
 - `Actionable_Resolution_Points`
 
-**Actual model response availability:** Partial or uncertain. `03_Screenshots/04-Structured-JSON-Schema-and-Issue-Extraction.png` shows a Prompt Editor Response panel and JSON-shaped content, but the available evidence does not conclusively establish that it is a complete executed response for this exact assessment sample. It is not treated as proof of automated validation.
+**Available Response Evidence:** Partial response evidence is available in `03_Screenshots/04-Structured-JSON-Schema-and-Issue-Extraction.png`, which shows a Prompt Editor response panel and JSON-shaped content at version `1.1.0`. The assessment instructs saving the baseline output under version `1.2.0`, but that saved configuration is not verified. The screenshot does not prove automated validation.
 
 ## Test Case 2: Delivery Confusion
 
@@ -100,13 +100,13 @@ Delivery confusion for order #GGX33445
 - Single-issue fields
 - `Actionable_Resolution_Points`
 
-**Actual model response availability:** Available as visual comparison evidence in:
+**Available Response Evidence:** Three model-response examples are available for the version `2.0.0` comparison in:
 
 - `03_Screenshots/01-Gemini-2.5-Flash-Lite-Response.png`
 - `03_Screenshots/02-GPT-4.1-nano-Response.png`
 - `03_Screenshots/03-GPT-5-Mini-Response.png`
 
-The screenshots show model-response panels for the delivery comparison. They do not establish formal evaluation metrics or automated JSON validation.
+The screenshots show model-response panels for the delivery comparison. The assessment calls for saving a selected output in version `2.2.0`, but the saved version `2.2.0` configuration is not verified. The screenshots do not establish formal evaluation metrics or automated JSON validation.
 
 ## Test Case 3: Problems with Recent Order and Account
 
@@ -137,7 +137,7 @@ Problems with my recent order and account!
 - Multi-issue header fields
 - All eight issue-level fields
 
-**Actual model response availability:** No complete executed response for this sample is available in the repository evidence.
+**Available Response Evidence:** The complete multi-issue response output is not included in this repository; the saved version `3.1.0` output is not verified.
 
 ## Test Case 4: Faulty Smart Blender
 
@@ -165,7 +165,7 @@ Faulty "Smart Blender" - Order #BLEND1234
 - Single-issue fields
 - `Actionable_Resolution_Points`
 
-**Actual model response availability:** No actual model response is available in the repository evidence.
+**Available Response Evidence:** Test input documented; response evidence not included in this repository.
 
 ## Test Case 5: Lost Premium Coffee Subscription Package
 
@@ -193,7 +193,7 @@ Where is my order #PKG5678? Tracking shows delivered but I have nothing!
 - Single-issue fields
 - `Actionable_Resolution_Points`
 
-**Actual model response availability:** No actual model response is available in the repository evidence.
+**Available Response Evidence:** Test input documented; response evidence not included in this repository.
 
 ## Test Case 6: Website Payment Error
 
@@ -211,7 +211,7 @@ Cannot complete purchase - Payment Error on website
 
 **References:**
 
-- Order reference: Not stated in the assessment sample.
+- Order reference: No order reference provided in the customer message.
 - Product reference: `Ergonomic Office Chair` and accessories.
 
 **Explicitly distinct issues:** 1.
@@ -221,7 +221,7 @@ Cannot complete purchase - Payment Error on website
 - Single-issue fields
 - `Actionable_Resolution_Points`
 
-**Actual model response availability:** No actual model response is available in the repository evidence.
+**Available Response Evidence:** Test input documented; response evidence not included in this repository.
 
 ## Test Case 7: Eco-Friendly Tablet Case Compatibility
 
@@ -239,7 +239,7 @@ Question about "Eco-Friendly Tablet Case" compatibility
 
 **References:**
 
-- Order reference: Not stated in the assessment sample.
+- Order reference: No order reference provided in the customer message.
 - Product reference: `Eco-Friendly Tablet Case`.
 - Referenced device: `TabPro 7`.
 
@@ -250,7 +250,7 @@ Question about "Eco-Friendly Tablet Case" compatibility
 - Single-issue fields
 - `Actionable_Resolution_Points`
 
-**Actual model response availability:** No actual model response is available in the repository evidence.
+**Available Response Evidence:** Test input documented; response evidence not included in this repository.
 
 ## Test Case 8: Broken Headset and Duplicate Membership Charge
 
@@ -281,7 +281,7 @@ Two problems: broken headset & duplicate charge for membership!
 - Multi-issue header fields
 - All eight issue-level fields
 
-**Actual model response availability:** No actual model response is available in the repository evidence.
+**Available Response Evidence:** Test input documented; response evidence not included in this repository.
 
 ## Test Case 9: Incorrect Item Sent
 
@@ -310,21 +310,21 @@ Incorrect item sent - Order #CLOTH3456
 - Single-issue fields
 - `Actionable_Resolution_Points`
 
-**Actual model response availability:** No actual model response is available in the repository evidence.
+**Available Response Evidence:** Test input documented; response evidence not included in this repository.
 
 ## Summary Matrix
 
 | # | Test case | Order reference | Product reference | Explicitly distinct issues | Assessment source | Actual response evidence |
 |---|---|---|---|---:|---|---|
-| 1 | Missing Item | `#GGX56789` | `Wireless Headphones` | 1 | Task 1.3, p. 5 | Partial or uncertain; screenshot 04 shows related Response content |
-| 2 | Delivery Confusion | `#GGX33445` | `Premium Coffee Maker` | 1 | Task 3.1, p. 7 | Available; screenshots 01–03 |
-| 3 | Problems with Recent Order and Account | `#GGX88990` | `Smart Coffee Maker` | 2 | Task 4.2, pp. 9–10 | Not available |
-| 4 | Faulty Smart Blender | `#BLEND1234` | `Smart Blender Pro X` | 1 | Sample Messages, p. 9 | Not available |
-| 5 | Lost Premium Coffee Subscription Package | `#PKG5678` | `Premium Coffee Subscription` | 1 | Sample Messages, pp. 9–10 | Not available |
-| 6 | Website Payment Error | Not stated | `Ergonomic Office Chair` and accessories | 1 | Sample Messages, p. 10 | Not available |
-| 7 | Eco-Friendly Tablet Case Compatibility | Not stated | `Eco-Friendly Tablet Case` | 1 | Sample Messages, p. 10 | Not available |
-| 8 | Broken Headset and Duplicate Membership Charge | `#GAME9012` | `Gaming Headset` and `SimpleBest Premium Membership` | 2 | Sample Messages, pp. 10–11 | Not available |
-| 9 | Incorrect Item Sent | `#CLOTH3456` | `Blue Summer Dress, size Medium`; `Red Winter Jacket, size Large` | 1 | Sample Messages, p. 11 | Not available |
+| 1 | Missing Item | `#GGX56789` | `Wireless Headphones` | 1 | Task 1.3, p. 5 | Partial response evidence at version 1.1.0; saved version 1.2.0 configuration not verified |
+| 2 | Delivery Confusion | `#GGX33445` | `Premium Coffee Maker` | 1 | Task 3.1, p. 7 | Three model responses for version 2.0.0 comparison; saved version 2.2.0 configuration not verified |
+| 3 | Problems with Recent Order and Account | `#GGX88990` | `Smart Coffee Maker` | 2 | Task 4.2, pp. 9–10 | Complete multi-issue output not included; saved version 3.1.0 output not verified |
+| 4 | Faulty Smart Blender | `#BLEND1234` | `Smart Blender Pro X` | 1 | Sample Messages, p. 9 | Test input documented; response evidence not included |
+| 5 | Lost Premium Coffee Subscription Package | `#PKG5678` | `Premium Coffee Subscription` | 1 | Sample Messages, pp. 9–10 | Test input documented; response evidence not included |
+| 6 | Website Payment Error | No order reference provided | `Ergonomic Office Chair` and accessories | 1 | Sample Messages, p. 10 | Test input documented; response evidence not included |
+| 7 | Eco-Friendly Tablet Case Compatibility | No order reference provided | `Eco-Friendly Tablet Case` | 1 | Sample Messages, p. 10 | Test input documented; response evidence not included |
+| 8 | Broken Headset and Duplicate Membership Charge | `#GAME9012` | `Gaming Headset` and `SimpleBest Premium Membership` | 2 | Sample Messages, pp. 10–11 | Test input documented; response evidence not included |
+| 9 | Incorrect Item Sent | `#CLOTH3456` | `Blue Summer Dress, size Medium`; `Red Winter Jacket, size Large` | 1 | Sample Messages, p. 11 | Test input documented; response evidence not included |
 
 ## Evidence and Uncertainty Notes
 
