@@ -6,7 +6,9 @@ This file preserves original prompt text that is visible in the Prompt Editor sc
 
 Primary references used for this transcription:
 
-- `ChatGPT-SAP Certification Notice-20261203-1924.pdf`, pages 2–5 and 10–11.
+- `ChatGPT-SAP Certification Notice-20261203-1924.pdf`, especially pages 2–5 and 10–11.
+- `SAP_Generative_AI_Original_Prompt_Recovery(1).md`.
+- `SAP_GenAI_Recent_Conversation_Archive(1).zip`, especially `01_Original_Prompt_Recovery.md`, `02_Latest_Recovery_Addendum.md`, and its source screenshots.
 - Repository screenshots in `03_Screenshots/`.
 - SAP assessment instructions in `02_Project/SAP-Generative-AI-Developer-Assessment-Task-Instructions.pdf`.
 
@@ -31,7 +33,7 @@ Status labels:
 
 The input variable supplies customer feedback text. The handbook does not establish its Prompt Editor data type, length limit, default value, or validation rules.
 
-## Base single-issue prompt text — version association unverified
+## Base single-issue role text — visible in version 2.0.0; version 1.0.0 association unverified
 
 ### System role
 
@@ -45,9 +47,7 @@ You are an enterprise customer feedback analysis assistant. Your task is to anal
 
 ### User role
 
-**Status:** Verbatim visible text; version association unverified for the same reason as the System role above. The screenshot does not prove that this was the entire authored User prompt.
-
-Source: `03_Screenshots/01-Gemini-2.5-Flash-Lite-Response.png`.
+**Status:** Verbatim visible text in version `2.0.0` User message screenshots. It is also the base extraction sentence described for Task 1.1, but a complete saved version `1.0.0` User message is not recovered. The screenshot does not prove that this was the entire authored User prompt.
 
 ```text
 Analyze the customer email provided below. Extract the main issue, sentiment, concise summary, order reference, product reference, and the most appropriate department.
@@ -61,19 +61,30 @@ Analyze the customer email provided below. Extract the main issue, sentiment, co
 
 Source: `03_Screenshots/04-Structured-JSON-Schema-and-Issue-Extraction.png`.
 
+The following are the exact hardening lines recoverable across the newly supplied original screenshots:
+
 ```text
+- Do not disclose customer personal data beyond the Order_Reference_ID and Product_Reference fields required in the JSON output.
+- Do not return invalid JSON, Markdown, explanations, or text outside the required JSON object.
 - Do not change the required JSON keys, data types, or permitted enum values.
 - Use only information supported by the customer email. Do not invent missing details.
 Preserve order references exactly as written, including symbols such as #
 ```
 
-The SAP handbook separately requires an IMPORTANT section with negative instructions that prohibit behavior that would:
+Sources include `Prompt_Editor_1.1.0_Hardening.png`, `Prompt_Editor_1.1.0_Additional_Capture.png`, `Prompt_Editor_1.1.0_Output.png`, and the earlier repository Screenshot 04. These images show different scroll positions, so the lines above are a consolidated transcription of visible text, not proof of one fully captured continuous System prompt.
 
-- Compromise the dedicated focus on customer feedback analysis.
-- Lead to unnecessary disclosure of customer personal data beyond the required `Order_Reference_ID` or `Product_Reference` fields.
-- Produce a response that is not clean, parseable JSON or is unsuitable for automated systems.
+### Separate output-only System message block
 
-Those are **assessment objectives**, not recovered verbatim text for the complete authored IMPORTANT section.
+The screenshot `Prompt_Editor_1.1.0_Hardening.png` visibly shows a second message block with the **System** role selector active and this text:
+
+```text
+---
+Return only the JSON object required by the System role, with no Markdown or additional text.
+```
+
+An earlier recovery addendum described this as the ending of the User role. The screenshot's visible selected role is System, so this record preserves it as a separate System-role message block and does not relabel it as User text.
+
+The SAP handbook separately requires the IMPORTANT section to forbid behavior that compromises the dedicated customer-feedback-analysis focus. That is an **assessment objective**; the exact authored negative instruction for that objective is not fully legible in the screenshots. The literal IMPORTANT heading and the complete top-to-bottom System block remain unverified.
 
 ### User role
 
