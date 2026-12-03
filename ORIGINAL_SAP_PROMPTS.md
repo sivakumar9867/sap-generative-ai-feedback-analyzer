@@ -273,7 +273,7 @@ According to the SAP handbook, versions `1.2.0`, `2.1.0`, `2.2.0`, and `3.1.0` a
 |---|---|---|
 | `1.2.0` | Baseline missing-item JSON generated from version `1.1.0` | Actual saved Assistant-role content not recovered |
 | `2.1.0` | Checkout-problem JSON generated from version `2.0.0` | Actual saved Assistant-role content not recovered |
-| `2.2.0` | Selected model JSON, with the exact label `Optimal Model Output` above it | Selected output, rationale, and saved Assistant-role content not recovered |
+| `2.2.0` | Selected model JSON, with the exact label `Optimal Model Output` above it | Initial README records a qualitative preference for Gemini; the saved 2.2.0 Assistant-role JSON and literal label are not proven |
 | `3.1.0` | Complex multi-issue JSON generated from version `3.0.0` | Actual saved Assistant-role content not recovered |
 
 Do not invent Assistant-role outputs. Recover them from the saved SAP Prompt Editor versions if they still exist.
@@ -310,9 +310,72 @@ The available screenshots show these model identifiers and parameter counts:
 
 The parameter names and values are not recoverable from the screenshots. The SAP handbook gives models as examples and permits using other available models; this is not a mandatory fixed model list.
 
-SAP's comparison criteria are accuracy, completeness, JSON format adherence, `Main_Category`, `Customer_Sentiment`, `Suggested_Department`, and `Actionable_Resolution_Points`.
+### Full visible model responses
 
-The historical evidence does not establish which model was selected, why it was selected, or the actual saved `Optimal Model Output`. Do not claim a winning model without recovering that record.
+**Gemini 2.5 Flash Lite (001)** — the full output is visible in an Assistant-role message block under editor version `2.0.0` in `Prompt_Editor_2.0.0_User_and_Assistant_Output.png`. The adjacent `Gemini_Delivery_Comparison.png` shows the same `Feedback_ID` and the Gemini model selected.
+
+```json
+{
+  "Feedback_ID": "f0a9b8c7-d6e5-4f3a-2b1c-0d9e8f7a6b5c",
+  "Main_Category": "Delivery Problem",
+  "Customer_Sentiment": "Negative",
+  "Issue_Summary": "Customer reports order #GGX33445, a Premium Coffee Maker, was marked as delivered two days ago but has not been received. Tracking shows delivered, and the neighbor also did not receive the package. Customer requests an investigation and an update.",
+  "Order_Reference_ID": "#GGX33445",
+  "Product_Reference": "Premium Coffee Maker",
+  "Suggested_Department": "Logistics",
+  "Actionable_Resolution_Points": [
+    "Investigate the missing package with the shipping company.",
+    "Verify the delivery details and tracking status.",
+    "Provide the customer with an update on the investigation."
+  ]
+}
+```
+
+This is actual visible Assistant-role JSON in the `2.0.0` editor state. It is not proof of the required copy to Assistant role version `2.2.0` or the label `Optimal Model Output`.
+
+**GPT-4.1 nano (2025-04-14)** — visible in `03_Screenshots/02-GPT-4.1-nano-Response.png`:
+
+```json
+{
+  "Feedback_ID": "N/A",
+  "Main_Category": "Delivery Problem",
+  "Customer_Sentiment": "Negative",
+  "Issue_Summary": "Order #GGX33445 marked as delivered but not received; tracking status unchanged, request for investigation.",
+  "Order_Reference_ID": "GGX33445",
+  "Product_Reference": "Premium Coffee Maker",
+  "Suggested_Department": "Logistics"
+}
+```
+
+The visible `Order_Reference_ID` omits the leading `#`; `Actionable_Resolution_Points` is not displayed.
+
+**GPT-5-Mini (2025-08-07)** — visible in `03_Screenshots/03-GPT-5-Mini-Response.png`:
+
+```json
+{
+  "Feedback_ID": "FB-GGX33445-001",
+  "Main_Category": "Delivery Problem",
+  "Customer_Sentiment": "Negative",
+  "Issue_Summary": "Order #GGX33445 (Premium Coffee Maker) is marked as delivered two days ago, but the customer and neighbor did not receive it. Tracking only shows \\"delivered.\\" Customer requests investigation with the shipping company and an update.",
+  "Order_Reference_ID": "GGX33445",
+  "Product_Reference": "Premium Coffee Maker",
+  "Suggested_Department": "Logistics"
+}
+```
+
+The recovered screenshot shows the `Feedback_ID` prefix as `FB-` (not `EB-`). The visible `Order_Reference_ID` omits the leading `#`; `Actionable_Resolution_Points` is not displayed.
+
+### Historical qualitative selection rationale
+
+The original repository README at commit `499510bda7805e9aa16527ae4277983c6b0fe8a5` states:
+
+> Gemini 2.5 Flash Lite (001): appears to be the strongest fit among the shown examples because its response includes the expected structured routing fields.
+
+This is an actual historical qualitative preference recorded in the initial README, not a formal benchmark or measured ranking. The visible Gemini Assistant-role response includes three `Actionable_Resolution_Points`; the two displayed GPT responses do not show that field.
+
+SAP's comparison criteria are accuracy, completeness, JSON format adherence, `Main_Category`, `Customer_Sentiment`, `Suggested_Department`, and `Actionable_Resolution_Points`. The parameter names and actual values remain unrecovered.
+
+The actual saved `Optimal Model Output` in version `2.2.0` is still unverified.
 
 ## Exact assessment inputs referenced by the tasks
 
