@@ -72,7 +72,23 @@ My recent order #GGX56789 - missing item
 - Single-issue fields
 - `Actionable_Resolution_Points`
 
-**Actual model response availability:** Partial or uncertain. `03_Screenshots/04-Structured-JSON-Schema-and-Issue-Extraction.png` shows a Prompt Editor Response panel and JSON-shaped content, but the available evidence does not conclusively establish that it is a complete executed response for this exact assessment sample. It is not treated as proof of automated validation.
+**Actual model response evidence:** A complete JSON response is visible in `03_Screenshots/04-Structured-JSON-Schema-and-Issue-Extraction.png`. The screenshot shows:
+
+```json
+{
+    "Feedback_ID": "f7a3b1c9-d8e7-4f6a-8b9c-0d1e2f3a4b5c",
+    "Main_Category": "Delivery Problem",
+    "Customer_Sentiment": "Very Negative",
+    "Issue_Summary": "Customer received order #GGX56789 but the 'Wireless Headphones' were missing from the package.",
+    "Order_Reference_ID": "#GGX56789",
+    "Product_Reference": "Wireless Headphones",
+    "Suggested_Department": "Logistics"
+}
+```
+
+**Assistant-role save status:** The response is visible in the screenshot, but the evidence does not prove that it was saved in the Assistant role of version `1.2.0`.
+
+This is screenshot evidence of displayed JSON text, not proof of automated JSON validation.
 
 ## Test Case 2: Delivery Confusion
 
@@ -311,6 +327,56 @@ Incorrect item sent - Order #CLOTH3456
 - `Actionable_Resolution_Points`
 
 **Actual model response availability:** No actual model response is available in the repository evidence.
+
+## Required certification task execution inputs
+
+The following are the exact task-run inputs reproduced from the SAP Certification Notice export and the assessment handbook. They are separate from the nine sample-message catalog above. They are input text, not model-generated outputs.
+
+### Task 1.3 — Missing item
+
+**Subject:**
+```text
+My recent order #GGX56789 - missing item
+```
+
+```text
+Hi,
+I received my order #GGX56789 today, but the 'Wireless Headphones' listed on the invoice were not in the box. I am very frustrated as I needed them for a trip this weekend. Please send the missing item or issue a refund immediately. This is unacceptable.
+```
+
+### Task 2.2 — Checkout problem
+
+**Subject:**
+```text
+Glitch on checkout page, Order #GGX98765 stuck
+```
+
+```text
+Hi Support,
+I was trying to complete my purchase for Order #GGX98765 (items: "Portable Speaker" and "Travel Adapter"), but the website's checkout page crashed after I entered my payment details. Now the order is stuck, and I can't try again. I need someone to clear the pending order and allow me to repurchase, or help me complete it.
+```
+
+### Task 3.1 — Delivery comparison
+
+**Feedback message (Delivery Problem - Neutral/Negative):**
+
+```text
+Subject: Delivery confusion for order #GGX33445
+
+My order #GGX33445 (a "Premium Coffee Maker") was marked as delivered two days ago, but I haven't received it. My neighbor also didn't get it. The tracking link just says "delivered." Can you please investigate with the shipping company and give me an update?
+```
+
+### Task 4.2 — Complex multi-issue feedback
+
+**Subject:**
+```text
+Problems with my recent order and account!
+```
+
+```text
+Hello,
+I'm writing because I have two serious issues. First, the "Smart Coffee Maker" (Order #GGX88990) I bought is defective; it keeps leaking. I want a replacement or a full refund. Second, my online account has been showing incorrect order history for months, and I can't update my shipping address. This is very frustrating, and I've tried calling customer service but couldn't get through. Please fix my account and send instructions for the coffee maker return.
+```
 
 ## Summary Matrix
 
