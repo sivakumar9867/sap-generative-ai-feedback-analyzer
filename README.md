@@ -187,15 +187,12 @@ The assessment instructions are preserved at [02_Project/SAP-Generative-AI-Devel
 ├── PROJECT_ARCHITECTURE.md
 ├── PROMPT_DOCUMENTATION.md
 ├── README.md
-├── SAMPLE_TEST_CASES.md
-├── DELTA_MANIFEST.md
-└── GITHUB_REVIEW_AND_PUSH_CHECKLIST.md
+└── SAMPLE_TEST_CASES.md
 ```
 
 - `01_Certificate/` — SAP Generative AI Developer certificate.
 - `02_Project/` — assessment task instructions.
 - `03_Screenshots/` — six canonical screenshots and eight additional Prompt Editor captures.
-- The six project Markdown files at the repository root document the project, workflow, evidence, and assessment. `DELTA_MANIFEST.md` and `GITHUB_REVIEW_AND_PUSH_CHECKLIST.md` are supplemental coordination files.
 
 ## Potential Future Improvements
 
