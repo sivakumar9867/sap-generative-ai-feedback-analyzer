@@ -41,6 +41,10 @@ Primary evidence:
 - `03_Screenshots/01-Gemini-2.5-Flash-Lite-Response.png`
 - `03_Screenshots/04-Structured-JSON-Schema-and-Issue-Extraction.png`
 - `03_Screenshots/05-Multi-Issue-Extraction-Prompt.png`
+- `03_Screenshots/Prompt_Editor_1.1.0_Hardening.png`
+- `03_Screenshots/Prompt_Editor_1.1.0_Output.png`
+- `03_Screenshots/Prompt_Editor_2.0.0_User_and_Assistant_Output.png`
+- `03_Screenshots/Prompt_Editor_Multi_Issue_Prompt.png`
 
 ## 3. Logical Architecture Overview
 
@@ -122,7 +126,7 @@ The prompt version evolution is documented as follows:
 | `3.0.0` | Add multi-issue extraction and `Priority` |
 | `3.1.0` | Capture complex multi-issue output |
 
-The repository does not contain an exported Prompt Editor template or complete saved Assistant-role content.
+The repository does not contain an exported Prompt Editor template or evidence of the required later-version Assistant-role saves. One Assistant-role JSON block is visible under a `2.0.0` editor header in `Prompt_Editor_2.0.0_User_and_Assistant_Output.png`; the selected model is not visible, and this does not verify the required `2.1.0` or `2.2.0` save.
 
 Evidence sources:
 
@@ -297,6 +301,7 @@ The repository shows:
 
 - Version `2.0.0` schema extension evidence in screenshots 05 and 06.
 - Resolution points in the single-issue model-response screenshot 06.
+- An Assistant-role block with three resolution points in `Prompt_Editor_2.0.0_User_and_Assistant_Output.png`; the selected model is not visible.
 - Resolution points for each issue in the multi-issue schema.
 
 The array is an output recommendation. The repository does not contain execution of a resolution, communication with a customer, or an automated follow-up workflow.
@@ -309,8 +314,8 @@ The array is an output recommendation. The repository does not contain execution
 | Customer-feedback input | Task 1.1 and variable requirement | Screenshot 05 | `user_email_placeholder` is visible |
 | System/User instructions | Tasks 1–4 | Screenshots 01, 04, 05, 06 | Partial prompt fragments are visible |
 | Single-issue schema | Task 1.1 | Screenshot 04 | Initial seven-field structure is documented and partially shown |
-| Resolution points | Task 2.1 | Screenshots 05–06 | Schema and 1–3 point requirement are visible |
-| Multi-issue extraction | Task 4.1 | Screenshot 05 | Header, `Issues` array, issue fields, and priority are visible |
+| Resolution points | Task 2.1 | Screenshots 05–06 and `Prompt_Editor_2.0.0_User_and_Assistant_Output.png` | Schema, 1–3 point requirement, and an Assistant-role block are visible |
+| Multi-issue extraction | Task 4.1 | Screenshot 05 and additional multi-issue captures | Header, `Issues` array, issue fields, and priority are visible; additional captures show a `2.0.0` header although the roadmap assigns the redesign to `3.0.0` |
 | Model comparison | Task 3.1 | Screenshots 01–03 | Three model response panels are visible |
 | Complex multi-issue test | Task 4.2 | Not fully available | Assessment sample is available; complete response is missing |
 

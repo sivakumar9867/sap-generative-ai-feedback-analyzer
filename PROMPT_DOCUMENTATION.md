@@ -12,6 +12,14 @@ This document summarizes prompt information documented in the project files and 
 - `03_Screenshots/04-Structured-JSON-Schema-and-Issue-Extraction.png`
 - `03_Screenshots/05-Multi-Issue-Extraction-Prompt.png`
 - `03_Screenshots/06-Actionable-Resolution-Points-Output.png`
+- `03_Screenshots/Prompt_Editor_1.1.0_Additional_Capture.png`
+- `03_Screenshots/Prompt_Editor_1.1.0_Hardening.png`
+- `03_Screenshots/Prompt_Editor_1.1.0_Output.png`
+- `03_Screenshots/Prompt_Editor_2.0.0_Delivery_Assistant_Output.png`
+- `03_Screenshots/Prompt_Editor_2.0.0_User_and_Assistant_Output.png`
+- `03_Screenshots/Prompt_Editor_Multi_Issue_Prompt.png`
+- `03_Screenshots/Prompt_Editor_Multi_Issue_Prompt_Second_Capture.png`
+- `03_Screenshots/Gemini_Delivery_Comparison.png`
 
 The assessment PDF describes requirements and expected outcomes. The screenshots provide visual evidence of selected Prompt Editor states and response examples. They do not provide an export of the complete prompt configuration, and a screenshot of JSON-shaped text does not prove automated JSON validation.
 
@@ -79,6 +87,8 @@ Sources:
 
 - `02_Project/SAP-Generative-AI-Developer-Assessment-Task-Instructions.pdf`, Task 1.2, printed pp. 4–5
 - `03_Screenshots/04-Structured-JSON-Schema-and-Issue-Extraction.png`
+- `03_Screenshots/Prompt_Editor_1.1.0_Hardening.png`
+- `03_Screenshots/Prompt_Editor_1.1.0_Additional_Capture.png`
 
 The screenshot confirms part of the hardening content, but the complete authored System prompt is unavailable.
 
@@ -90,7 +100,7 @@ The assessment requires running version `1.1.0`, copying the generated JSON outp
 
 Source: `02_Project/SAP-Generative-AI-Developer-Assessment-Task-Instructions.pdf`, Task 1.3, printed p. 5.
 
-The saved Assistant-role content is not present in the repository.
+`Prompt_Editor_1.1.0_Output.png` shows a response panel under version `1.1.0`, but does not establish that the response was saved in the Assistant role of version `1.2.0`.
 
 ### Version 2.0.0
 
@@ -103,6 +113,8 @@ Sources:
 - `02_Project/SAP-Generative-AI-Developer-Assessment-Task-Instructions.pdf`, Task 2.1, printed pp. 5–6
 - `03_Screenshots/05-Multi-Issue-Extraction-Prompt.png`
 - `03_Screenshots/06-Actionable-Resolution-Points-Output.png`
+- `03_Screenshots/Prompt_Editor_2.0.0_User_and_Assistant_Output.png`
+- `03_Screenshots/Prompt_Editor_2.0.0_Delivery_Assistant_Output.png`
 
 The screenshot confirms the extended schema, but not the complete authored prompt.
 
@@ -114,7 +126,7 @@ The assessment requires running version `2.0.0` and saving the generated JSON ou
 
 Source: `02_Project/SAP-Generative-AI-Developer-Assessment-Task-Instructions.pdf`, Task 2.2, printed p. 6.
 
-The saved Assistant-role content is not present in the repository.
+The required `2.1.0` saved Assistant-role output is not verified. A separate Assistant-role block is visible in a capture with the editor header `2.0.0`; the selected model is not visible, and it is not evidence of the required `2.1.0` save.
 
 ### Version 2.2.0
 
@@ -136,8 +148,12 @@ Sources:
 
 - `02_Project/SAP-Generative-AI-Developer-Assessment-Task-Instructions.pdf`, Task 4.1, printed pp. 8–9
 - `03_Screenshots/05-Multi-Issue-Extraction-Prompt.png`
+- `03_Screenshots/Prompt_Editor_Multi_Issue_Prompt.png`
+- `03_Screenshots/Prompt_Editor_Multi_Issue_Prompt_Second_Capture.png`
 
 The screenshot confirms part of the version `3.0.0` schema and instructions. The complete authored prompt is unavailable.
+
+The additional multi-issue captures visibly show an editor header of `2.0.0`, although the assessment roadmap assigns the redesign to `3.0.0`. The captures do not verify a saved `3.0.0` configuration.
 
 ### Version 3.1.0
 
@@ -235,6 +251,21 @@ The screenshot shows a scrollable User message block. The visible fragment may o
 The User role must contain instructions for processing the input message, and the `user_email_placeholder` variable must provide the input message.
 
 This is an assessment requirement, not a reconstruction of the authored User prompt.
+
+## Additional Prompt Editor Captures
+
+The additional images are stored directly in `03_Screenshots/`; their filenames do not imply a separate `Recovered/` directory.
+
+| Capture | Visible evidence and limitation |
+|---|---|
+| `Prompt_Editor_1.1.0_Hardening.png` | Version `1.1.0` hardening text; the visible block is scrollable and does not show the complete prompt. |
+| `Prompt_Editor_1.1.0_Additional_Capture.png` | Additional version `1.1.0` prompt state; only the visible editor content is evidence. |
+| `Prompt_Editor_1.1.0_Output.png` | Gemini response panel for the missing-item example under version `1.1.0`; some response text is clipped. |
+| `Prompt_Editor_2.0.0_User_and_Assistant_Output.png` | Version `2.0.0` User block and separate Assistant-role JSON block, including `Actionable_Resolution_Points`; the selected model is not visible. |
+| `Prompt_Editor_2.0.0_Delivery_Assistant_Output.png` and `Gemini_Delivery_Comparison.png` | Separate Gemini response-panel captures for the delivery example; the visible seven-field response omits `#` in `Order_Reference_ID` and does not show resolution points. |
+| `Prompt_Editor_Multi_Issue_Prompt.png` and `Prompt_Editor_Multi_Issue_Prompt_Second_Capture.png` | Multi-issue schema and prompt content under a visible `2.0.0` editor header; they do not verify the assessment-required save under `3.0.0`. |
+
+These captures show distinct editor or response states. Their content is not combined into a single prompt version or generated response.
 
 ## Prompt-Hardening Requirements
 
@@ -433,7 +464,7 @@ The following project details are not fully documented in the available reposito
 - Complete prompt-hardening instructions.
 - Full Prompt Editor variable configuration.
 - Machine-readable JSON Schema.
-- Complete Assistant-role outputs.
+- Complete Assistant-role outputs for the assessment-required later versions.
 - Complete multi-issue JSON response example.
 - Exact model parameter values.
 - Documented rationale for final model selection.
@@ -446,4 +477,4 @@ The following project details are not fully documented in the available reposito
 - Screenshot text is documented only where it is legible.
 - Clipped or scrollable content is identified as incomplete or uncertain.
 - JSON-formatted output visible in screenshots demonstrates displayed content only; it does not establish that automated JSON validation was performed.
-- The assessment describes saved Assistant-role content, but complete corresponding outputs are not available in the repository.
+- One Assistant-role JSON block is visible under a `2.0.0` editor header, but the selected model and required later-version Assistant-role saves are not verified.

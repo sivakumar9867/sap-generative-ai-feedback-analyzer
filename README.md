@@ -95,7 +95,7 @@ The available model-response screenshots show the same delivery-feedback compari
 | `GPT-4.1 nano (2025-04-14)` | 5 | Compact structured response view |
 | `GPT-5-Mini (2025-08-07)` | 2 | Structured response with a more descriptive visible issue summary |
 
-Only the parameter counts are visible; parameter names and values are not. These are visual observations, not accuracy, latency, cost, or benchmark results. The screenshots do not visibly confirm `Actionable_Resolution_Points`, and the repository does not verify the selected model or saved `Optimal Model Output`. See [Model Comparison](MODEL_COMPARISON.md).
+Only the parameter counts are visible; parameter names and values are not. These are visual observations, not accuracy, latency, cost, or benchmark results. Screenshots 01–03 do not visibly confirm `Actionable_Resolution_Points`; a separate Assistant-role block under version `2.0.0` does show the field. That capture does not identify the selected model. The repository does not verify the selected model or saved `Optimal Model Output`. See [Model Comparison](MODEL_COMPARISON.md).
 
 ## Assessment Test-Case Coverage
 
@@ -104,7 +104,7 @@ The repository documents all nine assessment sample inputs. The delivery-confusi
 | # | Assessment scenario | Distinct issues | Response evidence in this repository |
 |---:|---|---:|---|
 | 1 | Missing item | 1 | Partial response evidence at version `1.1.0`; saved version `1.2.0` configuration is not verified |
-| 2 | Delivery confusion | 1 | Three model responses shown for the version `2.0.0` comparison; saved version `2.2.0` configuration is not verified |
+| 2 | Delivery confusion | 1 | Three model responses and a separate Assistant-role block are shown under version `2.0.0`; saved version `2.2.0` configuration is not verified |
 | 3 | Recent order and account problems | 2 | Complete multi-issue output is not included; saved version `3.1.0` output is not verified |
 | 4 | Faulty Smart Blender | 1 | Test input documented; response evidence not included |
 | 5 | Lost coffee subscription package | 1 | Test input documented; response evidence not included |
@@ -117,7 +117,7 @@ See [Sample Test Cases](SAMPLE_TEST_CASES.md) for the preserved assessment input
 
 ## Screenshots and Evidence
 
-The six canonical screenshots are in `03_Screenshots/`. Screenshots 01–03 show the delivery comparison; screenshots 04–06 show partial prompt, schema, or response evidence.
+The six canonical screenshots and eight additional Prompt Editor captures are in `03_Screenshots/`. The additional captures are separate evidence states; they do not establish that the assessment-required later prompt versions were saved.
 
 | Evidence | File |
 |---|---|
@@ -128,7 +128,17 @@ The six canonical screenshots are in `03_Screenshots/`. Screenshots 01–03 show
 | Multi-issue extraction prompt | [05-Multi-Issue-Extraction-Prompt.png](03_Screenshots/05-Multi-Issue-Extraction-Prompt.png) |
 | Actionable resolution points | [06-Actionable-Resolution-Points-Output.png](03_Screenshots/06-Actionable-Resolution-Points-Output.png) |
 
-No additional Prompt Editor screenshots are present in the current workspace, so screenshot numbering ends at 06.
+| Additional Prompt Editor evidence | File |
+|---|---|
+| 1.1.0 hardening capture | [Prompt_Editor_1.1.0_Hardening.png](03_Screenshots/Prompt_Editor_1.1.0_Hardening.png) |
+| 1.1.0 additional capture | [Prompt_Editor_1.1.0_Additional_Capture.png](03_Screenshots/Prompt_Editor_1.1.0_Additional_Capture.png) |
+| 1.1.0 response capture | [Prompt_Editor_1.1.0_Output.png](03_Screenshots/Prompt_Editor_1.1.0_Output.png) |
+| 2.0.0 User and Assistant blocks | [Prompt_Editor_2.0.0_User_and_Assistant_Output.png](03_Screenshots/Prompt_Editor_2.0.0_User_and_Assistant_Output.png) |
+| 2.0.0 Gemini response panel | [Prompt_Editor_2.0.0_Delivery_Assistant_Output.png](03_Screenshots/Prompt_Editor_2.0.0_Delivery_Assistant_Output.png) |
+| Gemini delivery comparison capture | [Gemini_Delivery_Comparison.png](03_Screenshots/Gemini_Delivery_Comparison.png) |
+| Multi-issue prompt captures | [Prompt_Editor_Multi_Issue_Prompt.png](03_Screenshots/Prompt_Editor_Multi_Issue_Prompt.png), [second capture](03_Screenshots/Prompt_Editor_Multi_Issue_Prompt_Second_Capture.png) |
+
+The multi-issue captures visibly show an editor header of `2.0.0`; the assessment roadmap assigns the multi-issue redesign to `3.0.0`. The screenshots do not verify a saved `3.0.0` configuration.
 
 ## Documentation
 
@@ -163,19 +173,29 @@ The assessment instructions are preserved at [02_Project/SAP-Generative-AI-Devel
 │   ├── 03-GPT-5-Mini-Response.png
 │   ├── 04-Structured-JSON-Schema-and-Issue-Extraction.png
 │   ├── 05-Multi-Issue-Extraction-Prompt.png
-│   └── 06-Actionable-Resolution-Points-Output.png
+│   ├── 06-Actionable-Resolution-Points-Output.png
+│   ├── Gemini_Delivery_Comparison.png
+│   ├── Prompt_Editor_1.1.0_Additional_Capture.png
+│   ├── Prompt_Editor_1.1.0_Hardening.png
+│   ├── Prompt_Editor_1.1.0_Output.png
+│   ├── Prompt_Editor_2.0.0_Delivery_Assistant_Output.png
+│   ├── Prompt_Editor_2.0.0_User_and_Assistant_Output.png
+│   ├── Prompt_Editor_Multi_Issue_Prompt.png
+│   └── Prompt_Editor_Multi_Issue_Prompt_Second_Capture.png
 ├── MODEL_COMPARISON.md
 ├── OUTPUT_SCHEMA.md
 ├── PROJECT_ARCHITECTURE.md
 ├── PROMPT_DOCUMENTATION.md
 ├── README.md
-└── SAMPLE_TEST_CASES.md
+├── SAMPLE_TEST_CASES.md
+├── DELTA_MANIFEST.md
+└── GITHUB_REVIEW_AND_PUSH_CHECKLIST.md
 ```
 
 - `01_Certificate/` — SAP Generative AI Developer certificate.
 - `02_Project/` — assessment task instructions.
-- `03_Screenshots/` — six canonical Prompt Editor screenshots.
-- The six Markdown files at the repository root document the project, workflow, evidence, and assessment.
+- `03_Screenshots/` — six canonical screenshots and eight additional Prompt Editor captures.
+- The six project Markdown files at the repository root document the project, workflow, evidence, and assessment. `DELTA_MANIFEST.md` and `GITHUB_REVIEW_AND_PUSH_CHECKLIST.md` are supplemental coordination files.
 
 ## Potential Future Improvements
 

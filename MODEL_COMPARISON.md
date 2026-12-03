@@ -18,6 +18,9 @@ Evidence sources include:
 - `03_Screenshots/01-Gemini-2.5-Flash-Lite-Response.png`
 - `03_Screenshots/02-GPT-4.1-nano-Response.png`
 - `03_Screenshots/03-GPT-5-Mini-Response.png`
+- `03_Screenshots/Prompt_Editor_2.0.0_User_and_Assistant_Output.png`
+- `03_Screenshots/Prompt_Editor_2.0.0_Delivery_Assistant_Output.png`
+- `03_Screenshots/Gemini_Delivery_Comparison.png`
 
 ## 2. Models Evaluated
 
@@ -52,6 +55,8 @@ The documented comparison uses:
 | Comparison input | Delivery feedback concerning order `#GGX33445` and `Premium Coffee Maker` |
 
 The three comparison screenshots visibly show the same template context, scenario, prompt version, and general delivery-feedback scenario.
+
+Additional Prompt Editor captures show distinct states for the same delivery example. The Assistant-role block in `Prompt_Editor_2.0.0_User_and_Assistant_Output.png` is separate from the response-panel captures and must not be merged with them as if they were one output. That block does not show the selected model, so it is not attributed to a specific model here.
 
 The screenshots visibly show these seven base response fields:
 
@@ -117,6 +122,31 @@ The screenshot visibly shows a structured response associated with the same deli
 
 These descriptions refer to visible presentation and field text only. They are not claims about response accuracy or model quality. The screenshots show JSON-shaped text but do not prove automated JSON parsing or validation.
 
+### Additional Assistant-role evidence
+
+Source: `03_Screenshots/Prompt_Editor_2.0.0_User_and_Assistant_Output.png`.
+
+The screenshot visibly shows a User block and a separate Assistant-role block under the `2.0.0` editor header. The selected model is not visible in this capture. The block displays these fields:
+
+| Field | Visible content summary (not a transcription) |
+|---|---|
+| `Feedback_ID` | `f0a9b8c7-d6e5-4f3a-2b1c-0d9e8f7a6b5c` |
+| `Main_Category` | `Delivery Problem` |
+| `Customer_Sentiment` | `Negative` |
+| `Issue_Summary` | Customer reports order `#GGX33445`, a Premium Coffee Maker, was marked delivered two days ago but not received; tracking says delivered, the neighbor did not receive the package, and the customer requests an investigation and update. |
+| `Order_Reference_ID` | `#GGX33445` |
+| `Product_Reference` | `Premium Coffee Maker` |
+| `Suggested_Department` | `Logistics` |
+| `Actionable_Resolution_Points` | Investigate with the shipping company; verify delivery details and tracking; provide the customer an update. |
+
+This is visible Assistant-role content in a `2.0.0` editor capture. It does not establish a saved `2.1.0` or `2.2.0` output, or identify which model generated the block.
+
+### Separate Gemini response-panel captures
+
+Sources: `03_Screenshots/Prompt_Editor_2.0.0_Delivery_Assistant_Output.png` and `03_Screenshots/Gemini_Delivery_Comparison.png`.
+
+These are separate Gemini response-panel captures. They show the seven base fields; the response summary is clipped in the visible panel, and `Order_Reference_ID` is displayed as `GGX33445` without the leading `#`. They do not visibly show `Actionable_Resolution_Points`. These differences are preserved as separate evidence states and are not combined with the Assistant-role block above.
+
 ## 6. Observable Differences
 
 The following differences are limited to what can be seen in the comparison screenshots:
@@ -131,7 +161,7 @@ The following differences are limited to what can be seen in the comparison scre
 
 The table records visual observations only. It does not establish accuracy, completeness, consistency, latency, cost, or ranking.
 
-The screenshots do not visibly confirm `Actionable_Resolution_Points`, even though that field is documented in `OUTPUT_SCHEMA.md` as part of the prompt version `2.0.0` extension.
+Screenshots 01–03 do not visibly confirm `Actionable_Resolution_Points`, even though that field is documented in `OUTPUT_SCHEMA.md` as part of the prompt version `2.0.0` extension. The separate Gemini Assistant-role capture does visibly show the field.
 
 ## 7. Evidence Limitations
 
@@ -145,6 +175,7 @@ The available evidence does not establish:
 - Parameter names or parameter values.
 - A complete exported prompt configuration.
 - A complete copy of each generated response.
+- A complete record establishing which Gemini capture corresponds to a later saved prompt version.
 - Automated JSON parsing or validation.
 - The full input text as displayed during every model run.
 - The selected model or the rationale for selecting it.
@@ -160,4 +191,4 @@ The repository provides visual evidence that `Gemini 2.5 Flash Lite (001)`, `GPT
 
 All three comparison screenshots show JSON-shaped responses for the documented delivery scenario and visibly include the same seven base fields. The screenshots show differences in response presentation, including a partially clipped Gemini summary, a compact GPT-4.1 nano response view, and a more descriptive visible GPT-5-Mini issue summary.
 
-These observations are not sufficient to declare a winning model. The repository does not contain the measurements, repeated-run evidence, selection rationale, or verified `Optimal Model Output` required to support that conclusion.
+An additional Assistant-role capture under the `2.0.0` editor header shows `Actionable_Resolution_Points` and preserves `#` in `Order_Reference_ID`; separate Gemini response-panel captures do not show that field and omit the `#`. The Assistant-role capture does not identify its selected model. These are distinct evidence states. The repository does not contain the measurements, repeated-run evidence, selection rationale, or verified `Optimal Model Output` required to declare a winning model.

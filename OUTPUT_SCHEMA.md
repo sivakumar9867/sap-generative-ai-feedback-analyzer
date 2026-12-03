@@ -9,6 +9,12 @@ This document records output-structure information explicitly available from:
 - `03_Screenshots/04-Structured-JSON-Schema-and-Issue-Extraction.png`
 - `03_Screenshots/05-Multi-Issue-Extraction-Prompt.png`
 - `03_Screenshots/06-Actionable-Resolution-Points-Output.png`
+- `03_Screenshots/Prompt_Editor_1.1.0_Hardening.png`
+- `03_Screenshots/Prompt_Editor_1.1.0_Additional_Capture.png`
+- `03_Screenshots/Prompt_Editor_1.1.0_Output.png`
+- `03_Screenshots/Prompt_Editor_2.0.0_User_and_Assistant_Output.png`
+- `03_Screenshots/Prompt_Editor_Multi_Issue_Prompt.png`
+- `03_Screenshots/Prompt_Editor_Multi_Issue_Prompt_Second_Capture.png`
 
 The assessment PDF defines requirements. The screenshots show selected Prompt Editor schema and response views. Screenshot evidence is not proof of automated JSON parsing or validation.
 
@@ -72,6 +78,8 @@ The screenshot does not establish:
 - Automated enforcement of the 100-word limit.
 - Automated JSON parsing or validation.
 
+Separate 1.1.0 Prompt Editor captures visibly instruct preserving order references exactly, including symbols such as `#`. This is a prompt instruction shown in the evidence, not proof of automated enforcement; some displayed response panels omit the symbol.
+
 ## Actionable Resolution Extension
 
 **Status:** Available as an assessment requirement; partially visible in screenshot evidence.
@@ -90,8 +98,11 @@ Sources:
 - `PROMPT_DOCUMENTATION.md`, “Actionable-Resolution Extension”
 - `03_Screenshots/05-Multi-Issue-Extraction-Prompt.png`
 - `03_Screenshots/06-Actionable-Resolution-Points-Output.png`
+- `03_Screenshots/Prompt_Editor_2.0.0_User_and_Assistant_Output.png`
 
 The available evidence does not define additional array constraints or prove automated enforcement of the 1–3 item requirement.
+
+The `2.0.0` User-and-Assistant capture visibly includes an Assistant-role block with three resolution points and an order reference retaining `#`. It is not evidence that the required later Assistant-role save was completed.
 
 ## Multi-Issue Header Structure
 
@@ -112,8 +123,12 @@ Sources:
 - Assessment PDF, Task 4.1, printed pp. 8–9
 - `PROMPT_DOCUMENTATION.md`, “Multi-Issue Schema”
 - `03_Screenshots/05-Multi-Issue-Extraction-Prompt.png`
+- `03_Screenshots/Prompt_Editor_Multi_Issue_Prompt.png`
+- `03_Screenshots/Prompt_Editor_Multi_Issue_Prompt_Second_Capture.png`
 
 The available evidence does not explicitly define data types or additional constraints for these header fields. The initial single-issue constraints are not automatically applied here unless separately documented.
+
+The additional multi-issue Prompt Editor captures visibly show an editor header of `2.0.0`, while the assessment roadmap assigns the multi-issue redesign to `3.0.0`. The screenshots therefore do not verify a saved `3.0.0` prompt.
 
 ## Top-Level `Issues` Array
 
@@ -240,7 +255,7 @@ The following information is missing or only partially available:
 
 - No machine-readable JSON Schema.
 - The exact top-level `Issues` array structure is partial.
-- No complete multi-issue JSON object is available.
+- No complete generated multi-issue response is available; the Prompt Editor captures show prompt/schema content rather than a complete generated response.
 - No additional-property rules are documented.
 - No general nullability rules are documented.
 - `N/A` is documented only for missing `Order_Reference_ID` and `Product_Reference`.
@@ -249,6 +264,6 @@ The following information is missing or only partially available:
 - No confidence-score field is documented.
 - No automated validation implementation exists in the repository evidence.
 - Screenshot output is not proof of automated JSON validation.
-- No complete saved Assistant-role output is available.
+- No complete saved Assistant-role outputs for the assessment-required later versions are available.
 
 No additional fields, data types, enum values, nullability rules, or validation constraints are inferred beyond the documented evidence.
