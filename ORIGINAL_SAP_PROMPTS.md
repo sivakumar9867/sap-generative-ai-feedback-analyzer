@@ -88,13 +88,13 @@ The SAP handbook separately requires the IMPORTANT section to forbid behavior th
 
 ### User role
 
-The following User text is visible in Screenshot 04:
+The following top portion is visible with the User role selected in `Prompt_Editor_1.1.0_Additional_Capture.png`:
 
 ```text
 Analyze the customer email provided below. Extract the main issue, sentiment, concise summary, order reference, product reference, and the most appropriate department.
 ```
 
-**Caveat:** The screenshot does not independently establish a complete export of every version 1.1.0 message block.
+The screenshot shows the `user_email_placeholder` variable definition and a Current Value containing the missing-item feedback; the Default Value field appears blank. The captured User message is only a visible portion. The full middle and ending of the 1.1.0 User message are not established by this capture.
 
 ## Version 2.0.0 — actionable-resolution extension
 
@@ -133,9 +133,14 @@ Analyze the customer email provided below. Extract the main issue, sentiment, co
 Use only details supported by the email. Use "N/A" for missing order or product references.
 
 Customer email:
+---
+{{?user_email_placeholder}}
+---
+
+Return only the JSON object required by the System role, with no Markdown or additional text.
 ```
 
-No customer-email content after `Customer email:` is recoverable from this screenshot.
+This complete User message is visible in `Prompt_Editor_2.0.0_User_and_Assistant_Output.png` (the editor header shows version `2.0.0`).
 
 ## Multi-issue extraction and prioritization prompt text — Task 4.1 / expected version 3.0.0 (saved version association unverified)
 
@@ -225,6 +230,40 @@ This creates **two distinct version-association questions**:
 2. Screenshot 05 contains multi-issue schema and priority instructions but is also reported with a `2.0.0` header, while SAP Task 4.1 assigns that work to version `3.0.0`.
 
 Screenshot 04 is reported as version `1.1.0`, and Screenshot 06 as version `2.0.0`. The exact saved version history in SAP Prompt Editor is the authority for resolving the other associations.
+
+## Additional version 1.1.0 response-panel evidence
+
+The two new 1.1.0 screenshots show response panels for the missing-item input, but the responses are visibly clipped and are not proven to be saved into Assistant role version `1.2.0`.
+
+- `Prompt_Editor_1.1.0_Output.png` shows `Feedback_ID` `f2b2a1c3-e4d5-4f6a-8b7c-9d0e1f2a3b4c`.
+- `Prompt_Editor_1.1.0_Additional_Capture.png` shows `Feedback_ID` `fdb_789123`.
+
+The screenshots show different identifiers for the same missing-item scenario, consistent with separate visible runs. Their Issue_Summary is clipped at the right edge, and the visible Order_Reference_ID is `GGX56789` without the leading `#`. Do not treat either response panel as proof of the exact saved Assistant-role content in version `1.2.0`.
+
+## Version 2.0.0 — visible Assistant-role delivery output
+
+The new screenshot `Prompt_Editor_2.0.0_User_and_Assistant_Output.png` shows the following complete JSON inside a message block with the **Assistant** role selected. The editor header shows version `2.0.0`.
+
+```json
+{
+  "Feedback_ID": "f0a9b8c7-d6e5-4f3a-2b1c-0d9e8f7a6b5c",
+  "Main_Category": "Delivery Problem",
+  "Customer_Sentiment": "Negative",
+  "Issue_Summary": "Customer reports order #GGX33445, a Premium Coffee Maker, was marked as delivered two days ago but has not been received. Tracking shows delivered, and the neighbor also did not receive the package. Customer requests an investigation and an update.",
+  "Order_Reference_ID": "#GGX33445",
+  "Product_Reference": "Premium Coffee Maker",
+  "Suggested_Department": "Logistics",
+  "Actionable_Resolution_Points": [
+    "Investigate the missing package with the shipping company.",
+    "Verify the delivery details and tracking status.",
+    "Provide the customer with an update on the investigation."
+  ]
+}
+```
+
+The adjacent `Gemini_Delivery_Comparison.png` screenshot shows `Gemini 2.5 Flash Lite (001)` selected and the same `Feedback_ID`. Together, the screenshots support that this is the Gemini output for the version `2.0.0` delivery comparison and that the JSON is visible in an Assistant-role message block in the `2.0.0` editor state.
+
+**Important:** This is not proof that the response was copied into the Assistant role of version `2.2.0`, nor that the literal `Optimal Model Output` label was saved there.
 
 ## Later versions that save Assistant-role outputs
 
