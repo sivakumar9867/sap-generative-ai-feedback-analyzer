@@ -130,13 +130,13 @@ The six canonical screenshots and eight additional Prompt Editor captures are in
 
 | Additional Prompt Editor evidence | File |
 |---|---|
-| 1.1.0 hardening capture | [Prompt_Editor_1.1.0_Hardening.png](03_Screenshots/Prompt_Editor_1.1.0_Hardening.png) |
-| 1.1.0 additional capture | [Prompt_Editor_1.1.0_Additional_Capture.png](03_Screenshots/Prompt_Editor_1.1.0_Additional_Capture.png) |
-| 1.1.0 response capture | [Prompt_Editor_1.1.0_Output.png](03_Screenshots/Prompt_Editor_1.1.0_Output.png) |
-| 2.0.0 User and Assistant blocks | [Prompt_Editor_2.0.0_User_and_Assistant_Output.png](03_Screenshots/Prompt_Editor_2.0.0_User_and_Assistant_Output.png) |
-| 2.0.0 Gemini response panel | [Prompt_Editor_2.0.0_Delivery_Assistant_Output.png](03_Screenshots/Prompt_Editor_2.0.0_Delivery_Assistant_Output.png) |
-| Gemini delivery comparison capture | [Gemini_Delivery_Comparison.png](03_Screenshots/Gemini_Delivery_Comparison.png) |
-| Multi-issue prompt captures | [Prompt_Editor_Multi_Issue_Prompt.png](03_Screenshots/Prompt_Editor_Multi_Issue_Prompt.png), [second capture](03_Screenshots/Prompt_Editor_Multi_Issue_Prompt_Second_Capture.png) |
+| 1.1.0 hardening capture | [09-Prompt-Editor-1.1.0-Hardening.png](03_Screenshots/09-Prompt-Editor-1.1.0-Hardening.png) |
+| 1.1.0 additional capture | [08-Prompt-Editor-1.1.0-Additional-Capture.png](03_Screenshots/08-Prompt-Editor-1.1.0-Additional-Capture.png) |
+| 1.1.0 response capture | [10-Prompt-Editor-1.1.0-Output.png](03_Screenshots/10-Prompt-Editor-1.1.0-Output.png) |
+| 2.0.0 User and Assistant blocks | [12-Prompt-Editor-2.0.0-User-and-Assistant-Output.png](03_Screenshots/12-Prompt-Editor-2.0.0-User-and-Assistant-Output.png) |
+| 2.0.0 Gemini response panel | [11-Prompt-Editor-2.0.0-Delivery-Assistant-Output.png](03_Screenshots/11-Prompt-Editor-2.0.0-Delivery-Assistant-Output.png) |
+| Gemini delivery comparison capture | [07-Gemini-Delivery-Comparison.png](03_Screenshots/07-Gemini-Delivery-Comparison.png) |
+| Multi-issue prompt captures | [13-Prompt-Editor-Multi-Issue-Prompt.png](03_Screenshots/13-Prompt-Editor-Multi-Issue-Prompt.png), [second capture](03_Screenshots/14-Prompt-Editor-Multi-Issue-Prompt-Second-Capture.png) |
 
 The multi-issue captures visibly show an editor header of `2.0.0`; the assessment roadmap assigns the multi-issue redesign to `3.0.0`. The screenshots do not verify a saved `3.0.0` configuration.
 
@@ -174,14 +174,14 @@ The assessment instructions are preserved at [02_Project/SAP-Generative-AI-Devel
 │   ├── 04-Structured-JSON-Schema-and-Issue-Extraction.png
 │   ├── 05-Multi-Issue-Extraction-Prompt.png
 │   ├── 06-Actionable-Resolution-Points-Output.png
-│   ├── Gemini_Delivery_Comparison.png
-│   ├── Prompt_Editor_1.1.0_Additional_Capture.png
-│   ├── Prompt_Editor_1.1.0_Hardening.png
-│   ├── Prompt_Editor_1.1.0_Output.png
-│   ├── Prompt_Editor_2.0.0_Delivery_Assistant_Output.png
-│   ├── Prompt_Editor_2.0.0_User_and_Assistant_Output.png
-│   ├── Prompt_Editor_Multi_Issue_Prompt.png
-│   └── Prompt_Editor_Multi_Issue_Prompt_Second_Capture.png
+│   ├── 07-Gemini-Delivery-Comparison.png
+│   ├── 08-Prompt-Editor-1.1.0-Additional-Capture.png
+│   ├── 09-Prompt-Editor-1.1.0-Hardening.png
+│   ├── 10-Prompt-Editor-1.1.0-Output.png
+│   ├── 11-Prompt-Editor-2.0.0-Delivery-Assistant-Output.png
+│   ├── 12-Prompt-Editor-2.0.0-User-and-Assistant-Output.png
+│   ├── 13-Prompt-Editor-Multi-Issue-Prompt.png
+│   └── 14-Prompt-Editor-Multi-Issue-Prompt-Second-Capture.png
 ├── MODEL_COMPARISON.md
 ├── OUTPUT_SCHEMA.md
 ├── PROJECT_ARCHITECTURE.md

@@ -9,12 +9,12 @@ This document records output-structure information explicitly available from:
 - `03_Screenshots/04-Structured-JSON-Schema-and-Issue-Extraction.png`
 - `03_Screenshots/05-Multi-Issue-Extraction-Prompt.png`
 - `03_Screenshots/06-Actionable-Resolution-Points-Output.png`
-- `03_Screenshots/Prompt_Editor_1.1.0_Hardening.png`
-- `03_Screenshots/Prompt_Editor_1.1.0_Additional_Capture.png`
-- `03_Screenshots/Prompt_Editor_1.1.0_Output.png`
-- `03_Screenshots/Prompt_Editor_2.0.0_User_and_Assistant_Output.png`
-- `03_Screenshots/Prompt_Editor_Multi_Issue_Prompt.png`
-- `03_Screenshots/Prompt_Editor_Multi_Issue_Prompt_Second_Capture.png`
+- `03_Screenshots/09-Prompt-Editor-1.1.0-Hardening.png`
+- `03_Screenshots/08-Prompt-Editor-1.1.0-Additional-Capture.png`
+- `03_Screenshots/10-Prompt-Editor-1.1.0-Output.png`
+- `03_Screenshots/12-Prompt-Editor-2.0.0-User-and-Assistant-Output.png`
+- `03_Screenshots/13-Prompt-Editor-Multi-Issue-Prompt.png`
+- `03_Screenshots/14-Prompt-Editor-Multi-Issue-Prompt-Second-Capture.png`
 
 The assessment PDF defines requirements. The screenshots show selected Prompt Editor schema and response views. Screenshot evidence is not proof of automated JSON parsing or validation.
 
@@ -98,7 +98,7 @@ Sources:
 - `PROMPT_DOCUMENTATION.md`, “Actionable-Resolution Extension”
 - `03_Screenshots/05-Multi-Issue-Extraction-Prompt.png`
 - `03_Screenshots/06-Actionable-Resolution-Points-Output.png`
-- `03_Screenshots/Prompt_Editor_2.0.0_User_and_Assistant_Output.png`
+- `03_Screenshots/12-Prompt-Editor-2.0.0-User-and-Assistant-Output.png`
 
 The available evidence does not define additional array constraints or prove automated enforcement of the 1–3 item requirement.
 
@@ -123,8 +123,8 @@ Sources:
 - Assessment PDF, Task 4.1, printed pp. 8–9
 - `PROMPT_DOCUMENTATION.md`, “Multi-Issue Schema”
 - `03_Screenshots/05-Multi-Issue-Extraction-Prompt.png`
-- `03_Screenshots/Prompt_Editor_Multi_Issue_Prompt.png`
-- `03_Screenshots/Prompt_Editor_Multi_Issue_Prompt_Second_Capture.png`
+- `03_Screenshots/13-Prompt-Editor-Multi-Issue-Prompt.png`
+- `03_Screenshots/14-Prompt-Editor-Multi-Issue-Prompt-Second-Capture.png`
 
 The available evidence does not explicitly define data types or additional constraints for these header fields. The initial single-issue constraints are not automatically applied here unless separately documented.
 

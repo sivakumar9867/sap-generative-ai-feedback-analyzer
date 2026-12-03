@@ -72,7 +72,7 @@ My recent order #GGX56789 - missing item
 - Single-issue fields
 - `Actionable_Resolution_Points`
 
-**Available Response Evidence:** `03_Screenshots/Prompt_Editor_1.1.0_Output.png` shows a Gemini response panel for this missing-item example under version `1.1.0`. The displayed response is clipped, and its visible `Order_Reference_ID` is `GGX56789` without the leading `#`. The assessment instructs saving the baseline output under version `1.2.0`, but that saved configuration is not verified. The screenshot does not prove automated validation.
+**Available Response Evidence:** `03_Screenshots/10-Prompt-Editor-1.1.0-Output.png` shows a Gemini response panel for this missing-item example under version `1.1.0`. The displayed response is clipped, and its visible `Order_Reference_ID` is `GGX56789` without the leading `#`. The assessment instructs saving the baseline output under version `1.2.0`, but that saved configuration is not verified. The screenshot does not prove automated validation.
 
 ## Test Case 2: Delivery Confusion
 
@@ -106,7 +106,7 @@ Delivery confusion for order #GGX33445
 - `03_Screenshots/02-GPT-4.1-nano-Response.png`
 - `03_Screenshots/03-GPT-5-Mini-Response.png`
 
-The screenshots show model-response panels for the delivery comparison. A separate Assistant-role block for the same scenario is visible in `03_Screenshots/Prompt_Editor_2.0.0_User_and_Assistant_Output.png`; it includes `Actionable_Resolution_Points` and retains `#` in `Order_Reference_ID`, but does not show which model was selected. Separate Gemini response-panel captures in `Prompt_Editor_2.0.0_Delivery_Assistant_Output.png` and `Gemini_Delivery_Comparison.png` show seven base fields and omit `#` in that field. These are distinct evidence states. The assessment calls for saving a selected output in version `2.2.0`, but the saved version `2.2.0` configuration is not verified. The screenshots do not establish formal evaluation metrics or automated JSON validation.
+The screenshots show model-response panels for the delivery comparison. A separate Assistant-role block for the same scenario is visible in `03_Screenshots/12-Prompt-Editor-2.0.0-User-and-Assistant-Output.png`; it includes `Actionable_Resolution_Points` and retains `#` in `Order_Reference_ID`, but does not show which model was selected. Separate Gemini response-panel captures in `11-Prompt-Editor-2.0.0-Delivery-Assistant-Output.png` and `07-Gemini-Delivery-Comparison.png` show seven base fields and omit `#` in that field. These are distinct evidence states. The assessment calls for saving a selected output in version `2.2.0`, but the saved version `2.2.0` configuration is not verified. The screenshots do not establish formal evaluation metrics or automated JSON validation.
 
 ## Test Case 3: Problems with Recent Order and Account
 

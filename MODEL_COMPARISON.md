@@ -18,9 +18,9 @@ Evidence sources include:
 - `03_Screenshots/01-Gemini-2.5-Flash-Lite-Response.png`
 - `03_Screenshots/02-GPT-4.1-nano-Response.png`
 - `03_Screenshots/03-GPT-5-Mini-Response.png`
-- `03_Screenshots/Prompt_Editor_2.0.0_User_and_Assistant_Output.png`
-- `03_Screenshots/Prompt_Editor_2.0.0_Delivery_Assistant_Output.png`
-- `03_Screenshots/Gemini_Delivery_Comparison.png`
+- `03_Screenshots/12-Prompt-Editor-2.0.0-User-and-Assistant-Output.png`
+- `03_Screenshots/11-Prompt-Editor-2.0.0-Delivery-Assistant-Output.png`
+- `03_Screenshots/07-Gemini-Delivery-Comparison.png`
 
 ## 2. Models Evaluated
 
@@ -56,7 +56,7 @@ The documented comparison uses:
 
 The three comparison screenshots visibly show the same template context, scenario, prompt version, and general delivery-feedback scenario.
 
-Additional Prompt Editor captures show distinct states for the same delivery example. The Assistant-role block in `Prompt_Editor_2.0.0_User_and_Assistant_Output.png` is separate from the response-panel captures and must not be merged with them as if they were one output. That block does not show the selected model, so it is not attributed to a specific model here.
+Additional Prompt Editor captures show distinct states for the same delivery example. The Assistant-role block in `12-Prompt-Editor-2.0.0-User-and-Assistant-Output.png` is separate from the response-panel captures and must not be merged with them as if they were one output. That block does not show the selected model, so it is not attributed to a specific model here.
 
 The screenshots visibly show these seven base response fields:
 
@@ -124,7 +124,7 @@ These descriptions refer to visible presentation and field text only. They are n
 
 ### Additional Assistant-role evidence
 
-Source: `03_Screenshots/Prompt_Editor_2.0.0_User_and_Assistant_Output.png`.
+Source: `03_Screenshots/12-Prompt-Editor-2.0.0-User-and-Assistant-Output.png`.
 
 The screenshot visibly shows a User block and a separate Assistant-role block under the `2.0.0` editor header. The selected model is not visible in this capture. The block displays these fields:
 
@@ -143,7 +143,7 @@ This is visible Assistant-role content in a `2.0.0` editor capture. It does not 
 
 ### Separate Gemini response-panel captures
 
-Sources: `03_Screenshots/Prompt_Editor_2.0.0_Delivery_Assistant_Output.png` and `03_Screenshots/Gemini_Delivery_Comparison.png`.
+Sources: `03_Screenshots/11-Prompt-Editor-2.0.0-Delivery-Assistant-Output.png` and `03_Screenshots/07-Gemini-Delivery-Comparison.png`.
 
 These are separate Gemini response-panel captures. They show the seven base fields; the response summary is clipped in the visible panel, and `Order_Reference_ID` is displayed as `GGX33445` without the leading `#`. They do not visibly show `Actionable_Resolution_Points`. These differences are preserved as separate evidence states and are not combined with the Assistant-role block above.
 
