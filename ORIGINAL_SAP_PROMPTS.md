@@ -126,7 +126,7 @@ Customer email:
 
 No customer-email content after `Customer email:` is recoverable from this screenshot.
 
-## Version 3.0.0 — multi-issue extraction and prioritization
+## Multi-issue extraction and prioritization prompt text — Task 4.1 / expected version 3.0.0 (saved version association unverified)
 
 ### System role
 
@@ -168,6 +168,18 @@ The SAP handbook separately defines the two header fields as:
 - `Overall_Customer_Sentiment`
 
 The `Feedback_ID` header field is assessment-defined; it is not visible in the clipped top of Screenshot 05.
+
+### SAP Task 1.2 — exact prompt-hardening objectives (assessment wording, not authored prompt text)
+
+The historical certification review reproduces these assessment instructions:
+
+> This section must contain explicit negative instructions that strictly control LLM’s behavior by forbidding actions that would:
+>
+> - Compromise its dedicated focus on customer feedback analysis.
+> - Lead to the unnecessary disclosure of any customer’s personal data, beyond the `Order_Reference_ID` or `Product_Reference` fields explicitly required in the JSON output.
+> - Result in a response that is not clean, parseable JSON, or unsuitable for automated systems.
+
+These are the SAP handbook's objectives for the IMPORTANT section, not proof of the exact negative-instruction wording authored in the Prompt Editor. The actual full IMPORTANT text remains unrecovered.
 
 ### User role
 
