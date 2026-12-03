@@ -1,0 +1,252 @@
+# Original SAP Prompt Text — Recovered Evidence
+
+## Purpose and source boundary
+
+This file preserves original prompt text that is visible in the Prompt Editor screenshots and recovered historical project export.
+
+Primary references used for this transcription:
+
+- `ChatGPT-SAP Certification Notice-20261203-1924.pdf`, pages 2–5 and 10–11.
+- Repository screenshots in `03_Screenshots/`.
+- SAP assessment instructions in `02_Project/SAP-Generative-AI-Developer-Assessment-Task-Instructions.pdf`.
+
+**Important:** The certification handbook specifies task requirements; it does not provide the full authored System/User prompt pair for every version. This document therefore separates verbatim visible text from assessment-derived context. It does not reconstruct clipped or scroll-hidden content.
+
+Status labels:
+
+- **Verbatim visible text** — text visible in the available screenshot or historical export.
+- **Partial** — visible text is only a fragment or the screenshot does not establish the full message.
+- **Assessment-defined** — required by the SAP handbook, but not fully visible in the prompt screenshot.
+- **Unverified version association** — content is visible, but the saved SAP version association is unresolved.
+
+## Prompt template identity
+
+| Item | Recovered value |
+|---|---|
+| SAP platform | SAP AI Launchpad Prompt Editor |
+| Template | `feedback-analyzer-CERT1834` |
+| Scenario | `orchestration` |
+| Input variable | `user_email_placeholder` |
+| Placeholder notation | `{{?user_email_placeholder}}` |
+
+The input variable supplies customer feedback text. The handbook does not establish its Prompt Editor data type, length limit, default value, or validation rules.
+
+## Version 1.0.0 — base single-issue prompt
+
+### System role
+
+**Status:** Verbatim visible text. The screenshot shows this complete visible message-box text, but does not establish whether additional content existed outside the captured view.
+
+Source: `03_Screenshots/01-Gemini-2.5-Flash-Lite-Response.png`.
+
+```text
+You are an enterprise customer feedback analysis assistant. Your task is to analyze customer emails and extract essential information for accurate departmental routing.
+```
+
+### User role
+
+**Status:** Verbatim visible text. The screenshot does not prove that this was the entire authored User prompt.
+
+Source: `03_Screenshots/01-Gemini-2.5-Flash-Lite-Response.png`.
+
+```text
+Analyze the customer email provided below. Extract the main issue, sentiment, concise summary, order reference, product reference, and the most appropriate department.
+```
+
+## Version 1.1.0 — prompt hardening
+
+### System role — visible hardening lines
+
+**Status:** Partial. The screenshot header shows version `1.1.0`, but the complete base System prompt and the complete IMPORTANT section are not visible together.
+
+Source: `03_Screenshots/04-Structured-JSON-Schema-and-Issue-Extraction.png`.
+
+```text
+- Do not change the required JSON keys, data types, or permitted enum values.
+- Use only information supported by the customer email. Do not invent missing details.
+Preserve order references exactly as written, including symbols such as #
+```
+
+The SAP handbook separately requires an IMPORTANT section with negative instructions that prohibit behavior that would:
+
+- Compromise the dedicated focus on customer feedback analysis.
+- Lead to unnecessary disclosure of customer personal data beyond the required `Order_Reference_ID` or `Product_Reference` fields.
+- Produce a response that is not clean, parseable JSON or is unsuitable for automated systems.
+
+Those are **assessment objectives**, not recovered verbatim text for the complete authored IMPORTANT section.
+
+### User role
+
+The following User text is visible in Screenshot 04:
+
+```text
+Analyze the customer email provided below. Extract the main issue, sentiment, concise summary, order reference, product reference, and the most appropriate department.
+```
+
+**Caveat:** The screenshot does not independently establish a complete export of every version 1.1.0 message block.
+
+## Version 2.0.0 — actionable-resolution extension
+
+### System role
+
+**Status:** Complete visible schema and instruction text from the screenshot.
+
+Source: `03_Screenshots/06-Actionable-Resolution-Points-Output.png`.
+
+```text
+{
+    "Feedback_ID": "string",
+    "Main_Category": "Product Issue | Delivery Problem | Return/Refund | General Inquiry | Website/App Issue | Account Issue",
+    "Customer_Sentiment": "Very Negative | Negative | Neutral | Positive | Very Positive",
+    "Issue_Summary": "string, maximum 100 words",
+    "Order_Reference_ID": "string or N/A",
+    "Product_Reference": "string or N/A",
+    "Suggested_Department": "Customer Service | Product Team | Logistics | Returns Processing | Technical Support",
+    "Actionable_Resolution_Points": [
+        "Concise resolution action 1",
+        "Concise resolution action 2"
+    ]
+}
+Actionable_Resolution_Points must contain 1–3 distinct, concise strings identifying what the customer explicitly requests or what technical detail needs addressing
+```
+
+### User role
+
+**Status:** Complete visible User message text up to the customer-email insertion point. The inserted email is below the captured screenshot area and is not reproduced here.
+
+Source: `03_Screenshots/06-Actionable-Resolution-Points-Output.png`.
+
+```text
+Analyze the customer email provided below. Extract the main issue, sentiment, concise summary, order reference, product reference, and the most appropriate department.
+
+Use only details supported by the email. Use "N/A" for missing order or product references.
+
+Customer email:
+```
+
+No customer-email content after `Customer email:` is recoverable from this screenshot.
+
+## Version 3.0.0 — multi-issue extraction and prioritization
+
+### System role
+
+**Status:** Substantial screenshot fragment. The top of the schema is clipped; the screenshot does not show the opening brace or the first header field.
+
+Source: `03_Screenshots/05-Multi-Issue-Extraction-Prompt.png`.
+
+Verbatim visible schema fragment:
+
+```text
+"Overall_Customer_Sentiment": "Very Negative | Negative | Neutral | Positive | Very Positive",
+"Issues": [
+    {
+        "Issue_ID": "ISSUE-A",
+        "Main_Category": "Product Issue | Delivery Problem | Return/Refund | General Inquiry | Website/App Issue | Account Issue",
+        "Customer_Sentiment_for_Issue": "Very Negative | Negative | Neutral | Positive | Very Positive",
+        "Issue_Summary": "string, maximum 75 words",
+        "Order_Reference_ID": "string or N/A",
+        "Product_Reference": "string or N/A",
+        "Actionable_Resolution_Points": [
+            "Resolution action 1",
+            "Resolution action 2"
+        ],
+        "Priority": "High | Medium | Low"
+    }
+]
+}
+```
+
+Verbatim visible instruction following the schema:
+
+```text
+Identify every distinct issue in the customer message. Create one Issues array object per issue, assign a unique Issue_ID, preserve order references exactly including #, provide 1–3 actionable resolution points per issue, and assign priority based on urgency, impact, and severity. Keep each Issue_Summary within 75 words
+```
+
+The SAP handbook separately defines the two header fields as:
+
+- `Feedback_ID`
+- `Overall_Customer_Sentiment`
+
+The `Feedback_ID` header field is assessment-defined; it is not visible in the clipped top of Screenshot 05.
+
+### User role
+
+**Status:** Verbatim visible text. The screenshot shows the message box, but cannot establish whether more text followed outside the captured area.
+
+Source: `03_Screenshots/05-Multi-Issue-Extraction-Prompt.png`.
+
+```text
+Analyze the customer email in {{?user_email_placeholder}}. Identify all distinct issues, their individual sentiment and priority, and the overall customer sentiment. Return only the JSON object required by the System role
+```
+
+### Version association discrepancy
+
+Screenshot 05 displays the Prompt Editor version header as `2.0.0`, although its content is the multi-issue schema and prioritization instruction associated with Task 4.1 and version `3.0.0` in the SAP handbook.
+
+This is a genuine evidence conflict. A working or intermediate editor state is one possible explanation, but it is not proven. Do not relabel Screenshot 05 as proof of saved version `3.0.0`. The saved version history in SAP Prompt Editor is needed to resolve this.
+
+## Later versions that save Assistant-role outputs
+
+According to the SAP handbook, versions `1.2.0`, `2.1.0`, `2.2.0`, and `3.1.0` are output-capture versions. They are not new authored System/User prompt versions in the recovered evidence.
+
+| Version | Required saved Assistant content | Recovery status |
+|---|---|---|
+| `1.2.0` | Baseline missing-item JSON generated from version `1.1.0` | Actual saved Assistant-role content not recovered |
+| `2.1.0` | Checkout-problem JSON generated from version `2.0.0` | Actual saved Assistant-role content not recovered |
+| `2.2.0` | Selected model JSON, with the exact label `Optimal Model Output` above it | Selected output, rationale, and saved Assistant-role content not recovered |
+| `3.1.0` | Complex multi-issue JSON generated from version `3.0.0` | Actual saved Assistant-role content not recovered |
+
+Do not invent Assistant-role outputs. Recover them from the saved SAP Prompt Editor versions if they still exist.
+
+## Other visible response evidence
+
+Screenshot 04 displays the following actual JSON response for the missing-item example:
+
+```json
+{
+    "Feedback_ID": "f7a3b1c9-d8e7-4f6a-8b9c-0d1e2f3a4b5c",
+    "Main_Category": "Delivery Problem",
+    "Customer_Sentiment": "Very Negative",
+    "Issue_Summary": "Customer received order #GGX56789 but the 'Wireless Headphones' were missing from the package.",
+    "Order_Reference_ID": "#GGX56789",
+    "Product_Reference": "Wireless Headphones",
+    "Suggested_Department": "Logistics"
+}
+```
+
+This is genuine screenshot response content. It is **not proof** that the response was saved into the Assistant role of version `1.2.0`.
+
+Screenshot 01 also shows a delivery-comparison response for order `#GGX33445`, but its issue summary is clipped in the screenshot. It must not be represented as a complete recovered JSON output.
+
+## Model comparison evidence
+
+The available screenshots show these model identifiers and parameter counts:
+
+| Model identifier visible in SAP | Visible parameter count |
+|---|---:|
+| `Gemini 2.5 Flash Lite (001)` | 3 |
+| `GPT-4.1 nano (2025-04-14)` | 5 |
+| `GPT-5-Mini (2025-08-07)` | 2 |
+
+The parameter names and values are not recoverable from the screenshots. The SAP handbook gives models as examples and permits using other available models; this is not a mandatory fixed model list.
+
+SAP's comparison criteria are accuracy, completeness, JSON format adherence, `Main_Category`, `Customer_Sentiment`, `Suggested_Department`, and `Actionable_Resolution_Points`.
+
+The historical evidence does not establish which model was selected, why it was selected, or the actual saved `Optimal Model Output`. Do not claim a winning model without recovering that record.
+
+## Exact assessment inputs referenced by the tasks
+
+These are task inputs, not authored prompt text or generated outputs. Their full descriptions remain in `SAMPLE_TEST_CASES.md` and the source handbook.
+
+- Task 1.3: missing item, order `#GGX56789`.
+- Task 2.2: checkout-page crash, order `#GGX98765`.
+- Task 3.1: delivery confusion, order `#GGX33445`.
+- Task 4.2: Smart Coffee Maker defect and account problems, order `#GGX88990`.
+
+## Remaining source-recovery actions
+
+1. Inspect saved SAP versions `1.1.0`, `2.0.0`, and `3.0.0` directly for complete System and User message blocks.
+2. Inspect saved Assistant roles in `1.2.0`, `2.1.0`, `2.2.0`, and `3.1.0`.
+3. Verify the true saved version associated with the multi-issue screenshot content.
+4. Capture the complete model responses and the selected-model rationale if they remain available.
+5. Record only source-confirmed text and outputs; keep unrecovered portions marked as missing.
